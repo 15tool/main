@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ศูนย์รวมเครื่องมือ เว็บบอร์ด และมินิเกม</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface-variant: #eef0f4;
+      --primary: #0b57d0;
+      --on-primary: #ffffff;
+      --text: #1f1f1f;
+      --text-muted: #5f6368;
+      --border: #dfe1e5;
+      --danger: #d93025;
+      --success: #188038;
+      --radius: 16px;
+      --shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    body.dark {
+      --bg: #121316;
+      --surface: #1e1f23;
+      --surface-variant: #282a2f;
+      --primary: #a8c7fa;
+      --on-primary: #062e6f;
+      --text: #e3e3e3;
+      --text-muted: #9aa0a6;
+      --border: #3c4043;
+      --danger: #f28b82;
+      --success: #81c995;
+      --shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); transition: background 0.2s, color 0.2s; padding-bottom: 48px; }
+
+    /* Top App Bar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px; gap: 12px;
+    }
+    .header-left, .header-right { display: flex; align-items: center; gap: 8px; }
+    .app-title { font-size: 18px; font-weight: 600; }
+
+    /* Icon Buttons */
+    .icon-btn {
+      background: transparent; border: none; color: var(--text);
+      width: 40px; height: 40px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .icon-btn:hover { background: var(--surface-variant); }
+    .icon-btn.admin-active { color: var(--success); background: rgba(24, 128, 56, 0.12); }
+
+    /* Side Navigation Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      z-index: 200; display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; left: -280px; width: 265px; height: 100%;
+      background: var(--surface); z-index: 201; padding: 16px;
+      transition: left 0.25s ease; display: flex; flex-direction: column; gap: 6px;
+      border-right: 1px solid var(--border);
+    }
+    .drawer.open { left: 0; }
+    .drawer-header { font-weight: 700; font-size: 16px; padding: 8px 12px 14px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+    .user-chip {
+      font-size: 13px; padding: 8px 12px; border-radius: 12px;
+      background: var(--surface-variant); color: var(--text-muted); margin-bottom: 8px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+      border-radius: 24px; border: none; background: transparent;
+      color: var(--text); font-size: 15px; cursor: pointer; text-align: left;
+    }
+    .nav-item.active { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+    .nav-item.locked { opacity: 0.45; }
+
+    /* Container & Components */
+    .container { max-width: 840px; margin: 16px auto; padding: 0 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .admin-panel { border: 1.5px solid var(--primary); }
+    .btn {
+      background: var(--primary); color: var(--on-primary); border: none;
+      padding: 9px 16px; border-radius: 20px; font-weight: 600;
+      cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-tonal { background: var(--surface-variant); color: var(--text); }
+    .btn-danger { background: rgba(217, 48, 37, 0.12); color: var(--danger); }
+
+    input, textarea, select {
+      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 14px; margin-bottom: 10px;
+    }
+
+    /* Category Pills & Badges */
+    .cat-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 6px; }
+    .cat-pill {
+      padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 13px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .cat-pill.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600; }
+    .badge {
+      display: inline-block; padding: 2px 10px; border-radius: 12px;
+      font-size: 12px; font-weight: 600; background: var(--surface-variant); color: var(--text-muted);
+    }
+
+    /* Markdown Toolbar & Rendered Content */
+    .md-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .md-btn {
+      padding: 5px 10px; font-size: 12px; font-weight: 600; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-variant); color: var(--text); cursor: pointer;
+    }
+    .md-body { line-height: 1.6; word-break: break-word; }
+    .md-body h3 { font-size: 17px; margin: 8px 0 4px; }
+    .md-body code { background: var(--surface-variant); padding: 2px 6px; border-radius: 6px; font-family: monospace; font-size: 13px; }
+    .md-body pre { background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; margin: 8px 0; font-family: monospace; font-size: 13px; }
+    .md-body a { color: var(--primary); text-decoration: underline; }
+
+    /* Tools, Calculator & Games */
+    .tools-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; align-items: start; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .calc-btn { padding: 12px; font-size: 16px; font-weight: 600; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-variant); color: var(--text); cursor: pointer; }
+    .calc-btn.op { background: var(--primary); color: var(--on-primary); }
+    .code-box {
+      background: var(--bg); padding: 10px; border-radius: 10px;
+      font-family: monospace; font-size: 13px; white-space: pre-wrap;
+      word-break: break-all; border: 1px solid var(--border); margin: 8px 0;
+    }
+    .reaction-box {
+      height: 120px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px; cursor: pointer; user-select: none; margin: 10px 0;
+      background: var(--surface-variant); color: var(--text); transition: background 0.15s;
+    }
+    .reaction-box.wait { background: #d93025; color: #fff; }
+    .reaction-box.go { background: #188038; color: #fff; }
+
+    /* Modal & Toast */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 300; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-box { background: var(--surface); padding: 20px; border-radius: 20px; width: 100%; max-width: 360px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #323232; color: #fff; padding: 10px 20px; border-radius: 24px;
+      font-size: 14px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 400;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- แถบด้านบน -->
+  <header>
+    <div class="header-left">
+      <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="เมนูหลัก">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+      <span class="app-title" id="headerTitle">ลงชื่อเข้าใช้</span>
+    </div>
+
+    <div class="header-right">
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="สลับโหมดสี"></button>
+      <button class="icon-btn" id="adminBtn" onclick="handleAdminClick()" aria-label="ผู้ดูแลระบบ"></button>
+    </div>
+  </header>
+
+  <!-- เมนูด้านข้าง (Navigation Drawer) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <nav class="drawer" id="drawer">
+    <div class="drawer-header">เมนูหลัก</div>
+    <div class="user-chip" id="drawerUserStatus">สถานะ: ยังไม่ได้ลงชื่อเข้าใช้</div>
+    <button class="nav-item" id="nav-tools" onclick="switchTab('tools')">ศูนย์รวมเครื่องมือ</button>
+    <button class="nav-item" id="nav-board" onclick="switchTab('board')">เว็บบอร์ดพูดคุย</button>
+    <button class="nav-item" id="nav-games" onclick="switchTab('games')">หมวดแก้เบื่อ & มินิเกม</button>
+    <button class="nav-item active" id="nav-account" onclick="switchTab('account')">ลงชื่อเข้าใช้ / บัญชี</button>
+  </nav>
+
+  <!-- พื้นที่เนื้อหาหลัก -->
+  <main class="container">
+    <input type="text" id="searchInput" placeholder="ค้นหาเครื่องมือ หรือกระทู้..." oninput="renderApp()" style="display:none;">
+    <div id="appContent"></div>
+  </main>
+
+  <!-- หน้าต่างเข้าสู่ระบบ Admin -->
+  <div class="modal" id="adminModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom: 12px;">ยืนยันสิทธิ์ผู้ดูแลระบบ</h3>
+      <input type="password" id="adminPassInput" placeholder="กรอกรหัสผ่าน">
+      <div style="display: flex; gap: 8px; justify-content: flex-end;">
+        <button class="btn btn-tonal" onclick="closeAdminModal()">ยกเลิก</button>
+        <button class="btn" onclick="verifyAdmin()">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- แถบแจ้งเตือน -->
+  <div class="toast" id="toast"></div>
+    <script>
+    const ICONS = {
+      moon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+      sun: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      shieldLock: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7zm0 1.2c-.8 0-1.5.7-1.5 1.3V11h3V9.5c0-.6-.7-1.3-1.5-1.3z"/></svg>',
+      shieldCheck: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>'
+    };
+
+    const CATEGORIES = ['ทั้งหมด', 'ทั่วไป', 'พูดคุย / ถามตอบ', 'แจกโค้ด / เครื่องมือ', 'ปรับแต่งมือถือ'];
+    let selectedCategory = 'ทั้งหมด';
+    let isAdmin = sessionStorage.getItem('isAdmin') === 'true';
+    let currentUser = localStorage.getItem('currentUser') || '';
+    let currentTab = (isAdmin || currentUser) ? 'tools' : 'account';
+    let currentThreadId = null;
+
+    let threads = JSON.parse(localStorage.getItem('threads')) || [
+      { id: 1, category: 'ทั่วไป', title: 'ยินดีต้อนรับ', author: 'Admin', content: 'ยินดีต้อนรับเข้าสู่เว็บ 15tool ยินดีที่ให้ใช้บริการครับ ผู้ใช้ทั่วไปแอด username (ชื่อผู้ใช้) ส่วน admin ใส่รหัสตรงมุมขวาสุดนะครับ ขอบคุณที่ใช้บริการครับ\n Welcome to 15tool. We are happy to serve you. Regular users can add their username, while administrators can enter their password in the top right corner. Thank you for using our service.', replies: [] }
+    ];
+
+    let tools = JSON.parse(localStorage.getItem('tools')) || [
+      { id: 1, type: 'formula', name: 'คำนวณบวก VAT 7%', desc: 'กรอกราคาสินค้าเพื่อคำนวณราคารวมภาษี', value: 'x * 1.07' },
+      { id: 2, type: 'random', name: 'สุ่มเมนูอาหารวันนี้', desc: 'สุ่มเลือกจากรายการที่กำหนดไว้', value: 'ข้าวมันไก่, กะเพราหมูสับ, ก๋วยเตี๋ยว, ข้าวผัด, ส้มตำ' },
+      { id: 3, type: 'counter', name: 'เครื่องมือนับตัวอักษรและคำ', desc: 'วางข้อความเพื่อตรวจสอบจำนวนตัวอักษร', value: 'ready' }
+    ];
+
+    function isLoggedIn() {
+      return isAdmin || Boolean(currentUser);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+
+    function updateStatusUI() {
+      const isDark = document.body.classList.contains('dark');
+      document.getElementById('themeBtn').innerHTML = isDark ? ICONS.sun : ICONS.moon;
+      const adminBtn = document.getElementById('adminBtn');
+      adminBtn.innerHTML = isAdmin ? ICONS.shieldCheck : ICONS.shieldLock;
+      adminBtn.classList.toggle('admin-active', isAdmin);
+
+      const logged = isLoggedIn();
+      const userLabel = isAdmin ? 'Admin (ผู้ดูแลระบบ)' : (currentUser ? currentUser : 'ยังไม่ได้ลงชื่อเข้าใช้');
+      document.getElementById('drawerUserStatus').textContent = 'สถานะ: ' + userLabel;
+
+      ['tools', 'board', 'games'].forEach(t => {
+        document.getElementById('nav-' + t).classList.toggle('locked', !logged);
+      });
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+      updateStatusUI();
+    }
+
+    function handleAdminClick() {
+      if (isAdmin) {
+        isAdmin = false;
+        sessionStorage.removeItem('isAdmin');
+        updateStatusUI();
+        if (!isLoggedIn()) switchTab('account');
+        else renderApp();
+        showToast('ออกจากระบบผู้ดูแลแล้ว');
+      } else {
+        document.getElementById('adminModal').classList.add('open');
+        document.getElementById('adminPassInput').focus();
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.remove('open');
+      document.getElementById('adminPassInput').value = '';
+    }
+
+    function verifyAdmin() {
+      if (document.getElementById('adminPassInput').value === 'kritt15') {
+        isAdmin = true;
+        sessionStorage.setItem('isAdmin', 'true');
+        closeAdminModal();
+        updateStatusUI();
+        switchTab('tools');
+        showToast('เข้าสู่ระบบ Admin สำเร็จ');
+      } else {
+        showToast('รหัสผ่านไม่ถูกต้อง');
+      }
+    }
+
+    function parseMarkdown(text) {
+      let safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      safe = safe.replace(/```([\s\(\S\)]*?)```/g, '<pre><code>$1</code></pre>');
+      safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+      safe = safe.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+      return safe.replace(/\n/g, '<br>');
+    }
+
+    function insertMd(targetId, prefix, suffix) {
+      const el = document.getElementById(targetId);
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      const selected = el.value.substring(start, end) || 'ข้อความ';
+      el.value = el.value.substring(0, start) + prefix + selected + suffix + el.value.substring(end);
+      el.focus();
+    }
+
+    function updateToolPlaceholder() {
+      const type = document.getElementById('toolType').value;
+      const valInput = document.getElementById('toolValue');
+      valInput.style.display = (type === 'counter') ? 'none' : 'block';
+      if (type === 'url') valInput.placeholder = 'ใส่ลิงก์ URL (เช่น https://example.com)';
+      else if (type === 'formula') valInput.placeholder = 'ใส่สูตรโดยใช้ x เป็นตัวแปร (เช่น x * 1.07)';
+      else if (type === 'random') valInput.placeholder = 'ใส่ตัวเลือกคั่นด้วยลูกน้ำ (เช่น ตัวเลือก 1, ตัวเลือก 2, ตัวเลือก 3)';
+      else valInput.placeholder = 'ใส่ข้อความหรือโค้ดที่ต้องการให้กดคัดลอก';
+    }
+
+    function addTool() {
+      const type = document.getElementById('toolType').value;
+      const name = document.getElementById('toolName').value.trim();
+      const desc = document.getElementById('toolDesc').value.trim();
+      const value = (type === 'counter') ? 'ready' : document.getElementById('toolValue').value.trim();
+      if (!name || !value) return showToast('กรุณากรอกข้อมูลให้ครบ');
+      tools.unshift({ id: Date.now(), type, name, desc, value });
+      localStorage.setItem('tools', JSON.stringify(tools));
+      renderApp();
+      showToast('สร้างเครื่องมือใหม่แล้ว');
+    }
+
+    function deleteTool(id) {
+      tools = tools.filter(t => t.id !== id);
+      localStorage.setItem('tools', JSON.stringify(tools));
+      renderApp();
+      showToast('ลบเครื่องมือแล้ว');
+    }
+
+    function runFormula(id, formula) {
+      const x = parseFloat(document.getElementById('f-input-' + id).value);
+      const out = document.getElementById('f-out-' + id);
+      if (isNaN(x)) return out.textContent = 'กรุณากรอกตัวเลข';
+      try {
+        const res = Function('x', 'return ' + formula)(x);
+        out.textContent = 'ผลลัพธ์: ' + (Number.isInteger(res) ? res : res.toFixed(2));
+      } catch { out.textContent = 'สูตรไม่ถูกต้อง'; }
+    }
+
+    function runRandomTool(id, rawItems) {
+      const items = rawItems.split(',').map(s => s.trim()).filter(Boolean);
+      if (!items.length) return;
+      const pick = items[Math.floor(Math.random() * items.length)];
+      document.getElementById('r-out-' + id).textContent = 'ผลสุ่มที่ได้: ' + pick;
+    }
+
+    function runCounterTool(id) {
+      const txt = document.getElementById('c-input-' + id).value;
+      const chars = txt.length;
+      const noSpace = txt.replace(/\s/g, '').length;
+      document.getElementById('c-out-' + id).textContent = `ทั้งหมด: ${chars} ตัวอักษร (ไม่รวมเว้นวรรค: ${noSpace})`;
+    }
+        function switchTab(tab) {
+      if (tab !== 'account' && !isLoggedIn()) {
+        toggleDrawer(false);
+        showToast('กรุณาลงชื่อเข้าใช้ก่อนใช้งานฟีเจอร์นี้');
+        tab = 'account';
+      }
+      currentTab = tab;
+      currentThreadId = null;
+      toggleDrawer(false);
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.getElementById('nav-' + tab).classList.add('active');
+      const titles = { tools: 'ศูนย์รวมเครื่องมือ', board: 'เว็บบอร์ดพูดคุย', games: 'หมวดแก้เบื่อ & มินิเกม', account: 'ลงชื่อเข้าใช้' };
+      document.getElementById('headerTitle').textContent = titles[tab];
+      document.getElementById('searchInput').style.display = (tab === 'tools' || tab === 'board') ? 'block' : 'none';
+      renderApp();
+    }
+
+    function renderApp() {
+      const container = document.getElementById('appContent');
+      const query = document.getElementById('searchInput').value.toLowerCase();
+
+      if (!isLoggedIn() && currentTab !== 'account') {
+        currentTab = 'account';
+      }
+
+      // 1. หน้าลงชื่อเข้าใช้ (บังคับเข้าก่อนใช้ฟีเจอร์อื่น)
+      if (currentTab === 'account') {
+        container.innerHTML = `
+          <div class="card" style="max-width:420px;margin:20px auto;">
+            <h3 style="margin-bottom:6px;">ลงชื่อเข้าใช้เพื่อเริ่มต้นใช้งาน</h3>
+            <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
+              กรุณาตั้งชื่อผู้ใช้ของคุณก่อนเข้าใช้งานศูนย์รวมเครื่องมือ เว็บบอร์ด และมินิเกมทั้งหมด
+            </p>
+            ${currentUser ? `
+              <div class="user-chip" style="margin-bottom:12px;">เข้าสู่ระบบในชื่อ: <strong>${currentUser}</strong></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn" onclick="switchTab('tools')">ไปที่หน้าเครื่องมือ</button>
+                <button class="btn btn-danger" onclick="logoutUser()">ออกจากระบบ</button>
+              </div>
+            ` : `
+              <input type="text" id="loginUsername" placeholder="กรอกชื่อผู้ใช้ที่ต้องการ..." onkeydown="if(event.key==='Enter') loginUser()">
+              <button class="btn" style="width:100%;justify-content:center;" onclick="loginUser()">เข้าสู่ระบบและปลดล็อกฟีเจอร์</button>
+            `}
+          </div>`;
+        return;
+      }
+
+      // 2. หน้าศูนย์รวมเครื่องมือ (รวมเครื่องคิดเลข)
+      if (currentTab === 'tools') {
+        const filtered = tools.filter(t => t.name.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query));
+        container.innerHTML = `
+          ${isAdmin ? `
+            <div class="card admin-panel">
+              <h4 style="margin-bottom:10px;">+ สร้างเครื่องมือใหม่ (Admin)</h4>
+              <select id="toolType" onchange="updateToolPlaceholder()">
+                <option value="url">ปุ่มเปิดลิงก์ (URL)</option>
+                <option value="formula">เครื่องคิดเลขสูตรด่วน (ใช้ตัวแปร x)</option>
+                <option value="random">ตัวสุ่มตัวเลือก (Random Picker)</option>
+                <option value="counter">ตัวนับตัวอักษร (Text Counter)</option>
+                <option value="text">กล่องข้อความ / โค้ดพร้อมปุ่มคัดลอก</option>
+              </select>
+              <input type="text" id="toolName" placeholder="ชื่อเครื่องมือ">
+              <input type="text" id="toolDesc" placeholder="คำอธิบายสั้นๆ">
+              <input type="text" id="toolValue" placeholder="ใส่ลิงก์ URL (เช่น https://example.com)">
+              <button class="btn" onclick="addTool()">บันทึกและสร้างเครื่องมือ</button>
+            </div>` : ''}
+
+          <div class="tools-layout">
+            <div class="card">
+              <h4 style="margin-bottom:4px;">เครื่องคิดเลขมาตรฐาน</h4>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">รองรับคีย์บอร์ด PC</p>
+              <input type="text" id="calcDisplay" readonly style="text-align:right;font-size:22px;font-weight:bold;margin-bottom:4px;">
+              <div class="calc-grid">
+                ${['7','8','9','/','4','5','6','*','1','2','3','-','C','0','=','+'].map(k => 
+                  `<button class="calc-btn ${['/','*','-','+','='].includes(k)?'op':''}" onclick="pressCalc('${k}')">${k}</button>`
+                ).join('')}
+              </div>
+            </div>
+
+            <div>
+              ${filtered.map(t => {
+                let bodyHtml = '';
+                if (t.type === 'url') bodyHtml = `<a href="${t.value}" target="_blank" class="btn" style="text-decoration:none;">เปิดใช้งาน</a>`;
+                else if (t.type === 'formula') bodyHtml = `<input type="number" id="f-input-${t.id}" placeholder="กรอกค่า x..."><button class="btn" onclick="runFormula(${t.id}, '${t.value.replace(/'/g, "\\'")}')">คำนวณ</button><p id="f-out-${t.id}" style="margin-top:8px;font-weight:600;font-size:14px;">ผลลัพธ์: -</p>`;
+                else if (t.type === 'random') bodyHtml = `<button class="btn" onclick="runRandomTool(${t.id}, '${t.value.replace(/'/g, "\\'")}')">กดสุ่ม</button><p id="r-out-${t.id}" style="margin-top:8px;font-weight:600;font-size:14px;">ผลสุ่มที่ได้: -</p>`;
+                else if (t.type === 'counter') bodyHtml = `<textarea id="c-input-${t.id}" rows="2" placeholder="พิมพ์หรือวางข้อความ..." oninput="runCounterTool(${t.id})"></textarea><p id="c-out-${t.id}" style="font-size:13px;color:var(--text-muted);">ทั้งหมด: 0 ตัวอักษร</p>`;
+                else bodyHtml = `<div class="code-box">${t.value}</div><button class="btn btn-tonal" onclick="navigator.clipboard.writeText(\`${t.value.replace(/`/g, '\\`')}\`);showToast('คัดลอกแล้ว')">คัดลอกข้อความ</button>`;
+
+                return `
+                  <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
+                      <h4>${t.name}</h4>
+                      ${isAdmin ? `<button class="btn btn-danger" onclick="deleteTool(${t.id})">ลบ</button>` : ''}
+                    </div>
+                    <p style="font-size:13px;color:var(--text-muted);margin:4px 0 10px;">${t.desc}</p>
+                    ${bodyHtml}
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+
+      // 3. หน้าเว็บบอร์ด (หมวดหมู่ + Markdown)
+      else if (currentTab === 'board') {
+        if (currentThreadId) {
+          const t = threads.find(x => x.id === currentThreadId);
+          container.innerHTML = `
+            <button class="btn btn-tonal" style="margin-bottom:12px;" onclick="currentThreadId=null;renderApp()">ย้อนกลับ</button>
+            <div class="card">
+              <span class="badge">${t.category || 'ทั่วไป'}</span>
+              <h3 style="margin-top:6px;">${t.title}</h3>
+              <p style="font-size:12px;color:var(--text-muted);margin:4px 0 12px;">โดย ${t.author}</p>
+              <div class="md-body">${parseMarkdown(t.content)}</div>
+            </div>
+            <h4 style="margin:12px 0;">ความคิดเห็น (${t.replies.length})</h4>
+            ${t.replies.map((r, i) => `
+              <div class="card" style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
+                <div class="md-body">${parseMarkdown(r)}</div>
+                ${isAdmin ? `<button class="btn btn-danger" onclick="deleteReply(${t.id},${i})">ลบ</button>` : ''}
+              </div>`).join('')}
+            <div class="card">
+              <div class="md-toolbar">
+                <button class="md-btn" onclick="insertMd('replyInput','**','**')">ตัวหนา</button>
+                <button class="md-btn" onclick="insertMd('replyInput','*','*')">ตัวเอียง</button>
+                <button class="md-btn" onclick="insertMd('replyInput','\`','\`')">โค้ด</button>
+                <button class="md-btn" onclick="insertMd('replyInput','[ชื่อลิงก์](','https://)')">ลิงก์</button>
+              </div>
+              <textarea id="replyInput" rows="2" placeholder="เขียนความคิดเห็น (รองรับ Markdown)..."></textarea>
+              <button class="btn" onclick="addReply(${t.id})">ส่งความคิดเห็น</button>
+            </div>`;
+          return;
+        }
+
+        const filtered = threads.filter(t => 
+          (selectedCategory === 'ทั้งหมด' || (t.category || 'ทั่วไป') === selectedCategory) &&
+          t.title.toLowerCase().includes(query)
+        );
+
+        container.innerHTML = `
+          <div class="cat-bar">
+            ${CATEGORIES.map(c => `<button class="cat-pill ${selectedCategory===c?'active':''}" onclick="selectedCategory='${c}';renderApp()">${c}</button>`).join('')}
+          </div>
+          <div class="card">
+            <select id="newCat">
+              ${CATEGORIES.filter(c => c !== 'ทั้งหมด').map(c => `<option value="${c}">หมวดหมู่: ${c}</option>`).join('')}
+            </select>
+            <input type="text" id="newTitle" placeholder="หัวข้อกระทู้ใหม่">
+            <div class="md-toolbar">
+              <button class="md-btn" onclick="insertMd('newContent','**','**')">ตัวหนา</button>
+              <button class="md-btn" onclick="insertMd('newContent','*','*')">ตัวเอียง</button>
+              <button class="md-btn" onclick="insertMd('newContent','### ','')">หัวข้อย่อย</button>
+              <button class="md-btn" onclick="insertMd('newContent','\`','\`')">โค้ดสั้น</button>
+              <button class="md-btn" onclick="insertMd('newContent','\`\`\`\\n','\\n\`\`\`')">กล่องโค้ด</button>
+              <button class="md-btn" onclick="insertMd('newContent','[ข้อความ](','https://)')">ลิงก์</button>
+            </div>
+            <textarea id="newContent" rows="3" placeholder="เขียนเนื้อหากระทู้ (กดปุ่มด้านบนหรือพิมพ์ Markdown เองได้)..."></textarea>
+            <button class="btn" onclick="addThread()">ตั้งกระทู้</button>
+          </div>
+          ${filtered.map(t => `
+            <div class="card" style="cursor:pointer;" onclick="currentThreadId=${t.id};renderApp()">
+                          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span class="badge">${t.category || 'ทั่วไป'}</span>
+                ${isAdmin ? `<button class="btn btn-danger" onclick="event.stopPropagation();deleteThread(${t.id})">ลบ</button>` : ''}
+              </div>
+              <h4>${t.title}</h4>
+              <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">โดย ${t.author} • ตอบกลับ ${t.replies.length} รายการ</p>
+            </div>`).join('')}`;
+      }
+
+      // 4. หมวดแก้เบื่อ & มินิเกม
+      else if (currentTab === 'games') {
+        container.innerHTML = `
+          <div class="tools-layout">
+            <div class="card">
+              <h4>เป่ายิ้งฉุบกับบอท</h4>
+              <p style="font-size:13px;color:var(--text-muted);margin:4px 0 10px;">เลือกออกอาวุธเพื่อแข่งกับระบบ</p>
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <button class="btn btn-tonal" onclick="playRPS('ค้อน')">ค้อน</button>
+                <button class="btn btn-tonal" onclick="playRPS('กรรไกร')">กรรไกร</button>
+                <button class="btn btn-tonal" onclick="playRPS('กระดาษ')">กระดาษ</button>
+              </div>
+              <p id="rpsResult" style="font-size:14px;font-weight:600;">ผลการแข่งขัน: รอเลือก...</p>
+            </div>
+
+            <div class="card">
+              <h4>เกมทายตัวเลข (1 - 100)</h4>
+              <p style="font-size:13px;color:var(--text-muted);margin:4px 0 10px;">ทายเลขปริศนาให้ถูกต้องในจำนวนครั้งน้อยที่สุด</p>
+              <input type="number" id="guessInput" placeholder="กรอกเลข 1 - 100">
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <button class="btn" onclick="checkGuess()">ทายตัวเลข</button>
+                <button class="btn btn-tonal" onclick="resetGuess()">เริ่มใหม่</button>
+              </div>
+              <p id="guessResult" style="font-size:14px;font-weight:600;">คำใบ้: ลองทายดูได้เลย</p>
+            </div>
+
+            <div class="card">
+              <h4>ทดสอบความไว (Reaction Test)</h4>
+              <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">กดเริ่ม แล้วคลิกทันทีเมื่อกล่องเปลี่ยนเป็นสีเขียว</p>
+              <div id="reactBox" class="reaction-box" onclick="handleReactClick()">กดที่นี่เพื่อเริ่มทดสอบ</div>
+            </div>
+          </div>`;
+      }
+    }
+        function loginUser() {
+      const name = document.getElementById('loginUsername').value.trim();
+      if (!name) return showToast('กรุณากรอกชื่อผู้ใช้');
+      currentUser = name;
+      localStorage.setItem('currentUser', name);
+      updateStatusUI();
+      switchTab('tools');
+      showToast('ลงชื่อเข้าใช้สำเร็จ ยินดีต้อนรับ ' + name);
+    }
+
+    function logoutUser() {
+      currentUser = '';
+      localStorage.removeItem('currentUser');
+      updateStatusUI();
+      switchTab('account');
+      showToast('ออกจากระบบแล้ว');
+    }
+
+    function addThread() {
+      const category = document.getElementById('newCat').value;
+      const title = document.getElementById('newTitle').value.trim();
+      const content = document.getElementById('newContent').value.trim();
+      if (!title) return showToast('กรุณากรอกหัวข้อ');
+      const author = isAdmin ? 'Admin' : currentUser;
+      threads.unshift({ id: Date.now(), category, title, author, content, replies: [] });
+      localStorage.setItem('threads', JSON.stringify(threads));
+      renderApp();
+      showToast('ตั้งกระทู้สำเร็จ');
+    }
+
+    function deleteThread(id) {
+      threads = threads.filter(t => t.id !== id);
+      localStorage.setItem('threads', JSON.stringify(threads));
+      renderApp();
+      showToast('ลบกระทู้แล้ว');
+    }
+
+    function addReply(id) {
+      const text = document.getElementById('replyInput').value.trim();
+      if (!text) return;
+      const t = threads.find(x => x.id === id);
+      const prefix = isAdmin ? '**[Admin]** ' : `**${currentUser}:** `;
+      t.replies.push(prefix + text);
+      localStorage.setItem('threads', JSON.stringify(threads));
+      renderApp();
+    }
+
+    function deleteReply(id, idx) {
+      const t = threads.find(x => x.id === id);
+      t.replies.splice(idx, 1);
+      localStorage.setItem('threads', JSON.stringify(threads));
+      renderApp();
+    }
+
+    function playRPS(userPick) {
+      const choices = ['ค้อน', 'กรรไกร', 'กระดาษ'];
+      const botPick = choices[Math.floor(Math.random() * 3)];
+      let status = 'เสมอ!';
+      if ((userPick === 'ค้อน' && botPick === 'กรรไกร') || (userPick === 'กรรไกร' && botPick === 'กระดาษ') || (userPick === 'กระดาษ' && botPick === 'ค้อน')) status = 'คุณชนะ!';
+      else if (userPick !== botPick) status = 'บอทชนะ!';
+      document.getElementById('rpsResult').textContent = `คุณออก ${userPick} | บอทออก ${botPick} -> ${status}`;
+    }
+
+    let secretNum = Math.floor(Math.random() * 100) + 1;
+    let guessTries = 0;
+    function checkGuess() {
+      const val = parseInt(document.getElementById('guessInput').value);
+      const out = document.getElementById('guessResult');
+      if (isNaN(val)) return;
+      guessTries++;
+      if (val === secretNum) out.textContent = `ถูกต้อง! เลขคือ ${secretNum} (ทายไป ${guessTries} ครั้ง)`;
+      else if (val < secretNum) out.textContent = `น้อยเกินไป! (ครั้งที่ ${guessTries})`;
+      else out.textContent = `มากเกินไป! (ครั้งที่ ${guessTries})`;
+    }
+    function resetGuess() {
+      secretNum = Math.floor(Math.random() * 100) + 1;
+      guessTries = 0;
+      document.getElementById('guessInput').value = '';
+      document.getElementById('guessResult').textContent = 'เริ่มเกมใหม่แล้ว! ทายเลข 1 - 100';
+    }
+
+    let reactState = 'idle', reactTimer = null, reactStart = 0;
+    function handleReactClick() {
+      const box = document.getElementById('reactBox');
+      if (reactState === 'idle') {
+        reactState = 'wait';
+        box.className = 'reaction-box wait';
+        box.textContent = 'รอสีเขียว... อย่าเพิ่งกด!';
+        reactTimer = setTimeout(() => {
+          reactState = 'go';
+          reactStart = Date.now();
+          box.className = 'reaction-box go';
+          box.textContent = 'กดเลยตอนนี้!';
+        }, Math.floor(Math.random() * 2500) + 1200);
+      } else if (reactState === 'wait') {
+        clearTimeout(reactTimer);
+        reactState = 'idle';
+        box.className = 'reaction-box';
+        box.textContent = 'กดเร็วเกินไป! คลิกเพื่อลองใหม่';
+      } else if (reactState === 'go') {
+        const diff = Date.now() - reactStart;
+        reactState = 'idle';
+        box.className = 'reaction-box';
+        box.textContent = `ความไวของคุณ: ${diff} ms (คลิกเพื่อเล่นอีกครั้ง)`;
+      }
+    }
+
+    function pressCalc(k) {
+      const disp = document.getElementById('calcDisplay');
+      if (!disp) return;
+      if (k === 'C') disp.value = '';
+      else if (k === '=') { try { disp.value = eval(disp.value) || ''; } catch { disp.value = 'Error'; } }
+      else disp.value += k;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!isLoggedIn() || currentTab !== 'tools' || document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+      if ('0123456789+-*/'.includes(e.key)) pressCalc(e.key);
+      if (e.key === 'Enter') pressCalc('=');
+      if (e.key === 'Backspace') {
+        const disp = document.getElementById('calcDisplay');
+        if (disp) disp.value = disp.value.slice(0, -1);
+      }
+    });
+
+    if (localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark');
+    updateStatusUI();
+    switchTab(currentTab);
+  </script>
+</body>
+</html>
