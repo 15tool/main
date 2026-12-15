@@ -3,168 +3,360 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ศูนย์รวมเครื่องมือ เว็บบอร์ด และมินิเกม</title>
+  <title>15tool - ศูนย์รวมเครื่องมือ เว็บบอร์ด และมินิเกม</title>
   <style>
     :root {
-      --bg: #f8f9fa;
-      --surface: #ffffff;
-      --surface-variant: #eef0f4;
-      --primary: #0b57d0;
-      --on-primary: #ffffff;
-      --text: #1f1f1f;
-      --text-muted: #5f6368;
-      --border: #dfe1e5;
-      --danger: #d93025;
-      --success: #188038;
-      --radius: 16px;
-      --shadow: 0 2px 6px rgba(0,0,0,0.06);
+      /* Material Design 3 Light Tokens */
+      --md-sys-color-background: #f7f9fc;
+      --md-sys-color-surface: #ffffff;
+      --md-sys-color-surface-container: #f0f4f9;
+      --md-sys-color-surface-container-high: #e8edf5;
+      --md-sys-color-primary: #0b57d0;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #d3e3fd;
+      --md-sys-color-on-primary-container: #041e49;
+      --md-sys-color-secondary-container: #c2e7ff;
+      --md-sys-color-on-secondary-container: #001d35;
+      --md-sys-color-on-surface: #1f1f1f;
+      --md-sys-color-on-surface-variant: #444746;
+      --md-sys-color-outline: #747775;
+      --md-sys-color-outline-variant: #c4c7c5;
+      --md-sys-color-error: #b3261e;
+      --md-sys-color-error-container: #f9dedc;
+      --md-sys-color-on-error-container: #410e0b;
+      --md-sys-color-success: #146c2e;
+      --md-elevation-1: 0 1px 2px rgba(0,0,0,0.08), 0 1px 3px 1px rgba(0,0,0,0.05);
+      --md-elevation-2: 0 2px 6px 2px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.12);
     }
 
     body.dark {
-      --bg: #121316;
-      --surface: #1e1f23;
-      --surface-variant: #282a2f;
-      --primary: #a8c7fa;
-      --on-primary: #062e6f;
-      --text: #e3e3e3;
-      --text-muted: #9aa0a6;
-      --border: #3c4043;
-      --danger: #f28b82;
-      --success: #81c995;
-      --shadow: 0 2px 8px rgba(0,0,0,0.3);
+      /* Material Design 3 Dark Tokens */
+      --md-sys-color-background: #111318;
+      --md-sys-color-surface: #1a1c22;
+      --md-sys-color-surface-container: #22252d;
+      --md-sys-color-surface-container-high: #2b2f3a;
+      --md-sys-color-primary: #a8c7fa;
+      --md-sys-color-on-primary: #062e6f;
+      --md-sys-color-primary-container: #0842a0;
+      --md-sys-color-on-primary-container: #d3e3fd;
+      --md-sys-color-secondary-container: #004a77;
+      --md-sys-color-on-secondary-container: #c2e7ff;
+      --md-sys-color-on-surface: #e3e3e3;
+      --md-sys-color-on-surface-variant: #c4c7c5;
+      --md-sys-color-outline: #8e918f;
+      --md-sys-color-outline-variant: #444746;
+      --md-sys-color-error: #f2b8b5;
+      --md-sys-color-error-container: #8c1d18;
+      --md-sys-color-on-error-container: #f9dedc;
+      --md-sys-color-success: #81c995;
+      --md-elevation-1: 0 1px 3px rgba(0,0,0,0.4);
+      --md-elevation-2: 0 4px 10px rgba(0,0,0,0.5);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); transition: background 0.2s, color 0.2s; padding-bottom: 48px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-surface);
+      transition: background 0.2s cubic-bezier(0.2, 0, 0, 1), color 0.2s;
+      padding-bottom: 56px;
+    }
 
-    /* Top App Bar */
+    /* Material Ripple Effect */
+    .m3-ripple { position: relative; overflow: hidden; }
+    .ripple-wave {
+      position: absolute; border-radius: 50%;
+      background: currentColor; opacity: 0.16;
+      transform: scale(0); animation: m3-ripple-anim 0.5s linear;
+      pointer-events: none;
+    }
+    @keyframes m3-ripple-anim { to { transform: scale(4); opacity: 0; } }
+
+    /* Top App Bar (Material 3) */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: var(--surface); border-bottom: 1px solid var(--border);
+      background: var(--md-sys-color-surface);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 16px; gap: 12px;
+      padding: 8px 16px; height: 64px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
     }
-    .header-left, .header-right { display: flex; align-items: center; gap: 8px; }
-    .app-title { font-size: 18px; font-weight: 600; }
+    .header-left, .header-right { display: flex; align-items: center; gap: 6px; }
+    .app-title { font-size: 20px; font-weight: 500; letter-spacing: 0.15px; }
 
-    /* Icon Buttons */
-    .icon-btn {
-      background: transparent; border: none; color: var(--text);
-      width: 40px; height: 40px; border-radius: 50%;
+    /* Material 3 Icon Button */
+    .m3-icon-btn {
+      background: transparent; border: none; color: var(--md-sys-color-on-surface-variant);
+      width: 40px; height: 40px; border-radius: 20px;
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; transition: background 0.15s;
     }
-    .icon-btn:hover { background: var(--surface-variant); }
-    .icon-btn.admin-active { color: var(--success); background: rgba(24, 128, 56, 0.12); }
+    .m3-icon-btn:hover { background: var(--md-sys-color-surface-container-high); }
+    .m3-icon-btn.admin-active {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
 
-    /* Side Navigation Drawer */
+    /* Material 3 Navigation Drawer */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.45);
-      z-index: 200; display: none;
+      z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.25s;
     }
-    .drawer-backdrop.open { display: block; }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed; top: 0; left: -280px; width: 265px; height: 100%;
-      background: var(--surface); z-index: 201; padding: 16px;
-      transition: left 0.25s ease; display: flex; flex-direction: column; gap: 6px;
-      border-right: 1px solid var(--border);
+      position: fixed; top: 0; left: -300px; width: 288px; height: 100%;
+      background: var(--md-sys-color-surface-container);
+      border-radius: 0 28px 28px 0;
+      z-index: 201; padding: 16px 12px;
+      transition: left 0.28s cubic-bezier(0.2, 0, 0, 1);
+      display: flex; flex-direction: column; gap: 4px;
+      box-shadow: var(--md-elevation-2);
     }
     .drawer.open { left: 0; }
-    .drawer-header { font-weight: 700; font-size: 16px; padding: 8px 12px 14px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+    .drawer-header {
+      font-weight: 600; font-size: 16px; padding: 12px 16px 14px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
     .user-chip {
-      font-size: 13px; padding: 8px 12px; border-radius: 12px;
-      background: var(--surface-variant); color: var(--text-muted); margin-bottom: 8px;
+      font-size: 13px; padding: 10px 16px; border-radius: 16px;
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface-variant);
+      margin: 0 4px 10px; border: 1px solid var(--md-sys-color-outline-variant);
     }
     .nav-item {
-      display: flex; align-items: center; gap: 12px; padding: 12px 16px;
-      border-radius: 24px; border: none; background: transparent;
-      color: var(--text); font-size: 15px; cursor: pointer; text-align: left;
+      display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 52px;
+      border-radius: 26px; border: none; background: transparent;
+      color: var(--md-sys-color-on-surface-variant); font-size: 14px; font-weight: 500;
+      cursor: pointer; text-align: left; transition: background 0.15s;
     }
-    .nav-item.active { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+    .nav-item:hover { background: var(--md-sys-color-surface-container-high); }
+    .nav-item.active {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-weight: 600;
+    }
     .nav-item.locked { opacity: 0.45; }
 
-    /* Container & Components */
-    .container { max-width: 840px; margin: 16px auto; padding: 0 16px; }
+    /* Material 3 Cards & Layout */
+    .container { max-width: 860px; margin: 16px auto; padding: 0 16px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      background: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 20px; padding: 18px; margin-bottom: 14px;
+      box-shadow: var(--md-elevation-1);
     }
-    .admin-panel { border: 1.5px solid var(--primary); }
+    .card.pinned {
+      background: var(--md-sys-color-surface-container);
+      border: 1.5px solid var(--md-sys-color-primary);
+    }
+    .admin-panel { border: 1.5px solid var(--md-sys-color-primary); }
+
+    /* Material 3 Buttons */
     .btn {
-      background: var(--primary); color: var(--on-primary); border: none;
-      padding: 9px 16px; border-radius: 20px; font-weight: 600;
-      cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
+      background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);
+      border: none; height: 40px; padding: 0 20px; border-radius: 20px;
+      font-weight: 500; letter-spacing: 0.1px; font-size: 14px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: box-shadow 0.15s, filter 0.15s;
     }
-    .btn-tonal { background: var(--surface-variant); color: var(--text); }
-    .btn-danger { background: rgba(217, 48, 37, 0.12); color: var(--danger); }
+    .btn:hover { box-shadow: var(--md-elevation-1); filter: brightness(1.04); }
+    .btn-tonal {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+    .btn-outlined {
+      background: transparent; color: var(--md-sys-color-primary);
+      border: 1px solid var(--md-sys-color-outline);
+    }
+    .btn-danger {
+      background: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+    }
+    .btn-sm { height: 32px; padding: 0 12px; font-size: 12px; border-radius: 16px; }
 
+    /* Material 3 Text Fields */
     input, textarea, select {
-      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 14px; margin-bottom: 10px;
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--md-sys-color-outline);
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      font-size: 14px; margin-bottom: 10px; outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 1px var(--md-sys-color-primary);
     }
 
-    /* Category Pills & Badges */
-    .cat-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 6px; }
+    /* Filter Chips & Badges */
+    .cat-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
     .cat-pill {
-      padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 13px;
-      cursor: pointer; white-space: nowrap;
+      height: 32px; padding: 0 14px; border-radius: 8px;
+      border: 1px solid var(--md-sys-color-outline);
+      background: transparent; color: var(--md-sys-color-on-surface-variant);
+      font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .cat-pill.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600; }
+    .cat-pill.active {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: transparent; font-weight: 600;
+    }
     .badge {
-      display: inline-block; padding: 2px 10px; border-radius: 12px;
-      font-size: 12px; font-weight: 600; background: var(--surface-variant); color: var(--text-muted);
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 8px;
+      font-size: 12px; font-weight: 500;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .badge-pin {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
     }
 
-    /* Markdown Toolbar & Rendered Content */
-    .md-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .md-btn {
-      padding: 5px 10px; font-size: 12px; font-weight: 600; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--surface-variant); color: var(--text); cursor: pointer;
+    /* Discord-like Rich Markdown Toolbar & Color Picker */
+    .md-editor-box {
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: 14px; overflow: hidden; margin-bottom: 10px;
+      background: var(--md-sys-color-surface);
     }
-    .md-body { line-height: 1.6; word-break: break-word; }
-    .md-body h3 { font-size: 17px; margin: 8px 0 4px; }
-    .md-body code { background: var(--surface-variant); padding: 2px 6px; border-radius: 6px; font-family: monospace; font-size: 13px; }
-    .md-body pre { background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; margin: 8px 0; font-family: monospace; font-size: 13px; }
-    .md-body a { color: var(--primary); text-decoration: underline; }
+    .md-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+      padding: 6px 8px; background: var(--md-sys-color-surface-container);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+    .md-btn {
+      height: 30px; padding: 0 9px; font-size: 12px; font-weight: 600;
+      border-radius: 8px; border: none; background: transparent;
+      color: var(--md-sys-color-on-surface-variant); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .md-btn:hover { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); }
+    .md-btn.active { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+    .md-divider { width: 1px; height: 18px; background: var(--md-sys-color-outline-variant); margin: 0 2px; }
+    .md-editor-box textarea {
+      border: none; border-radius: 0; margin: 0; box-shadow: none; resize: vertical;
+    }
+    .md-preview-pane {
+      padding: 12px 14px; min-height: 84px;
+      background: var(--md-sys-color-surface);
+    }
+
+    /* Color Picker Popover */
+    .color-popover {
+      display: none; padding: 10px;
+      background: var(--md-sys-color-surface-container-high);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      flex-direction: column; gap: 8px;
+    }
+    .color-popover.open { display: flex; }
+    .color-swatches { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .swatch-btn {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid var(--md-sys-color-surface); cursor: pointer;
+      box-shadow: 0 0 0 1px var(--md-sys-color-outline-variant);
+      transition: transform 0.1s;
+    }
+    .swatch-btn:hover { transform: scale(1.15); }
+    .hex-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+    /* Discord Markdown Output Styling */
+    .md-body { line-height: 1.65; word-break: break-word; font-size: 14.5px; }
+    .md-body h1 { font-size: 22px; font-weight: 700; margin: 10px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+    .md-body h2 { font-size: 18px; font-weight: 700; margin: 8px 0 4px; }
+    .md-body h3 { font-size: 15.5px; font-weight: 700; margin: 6px 0 3px; }
+    .md-body .md-subtext { font-size: 12px; color: var(--md-sys-color-on-surface-variant); display: block; margin-top: 2px; }
+    .md-body blockquote {
+      border-left: 4px solid var(--md-sys-color-outline);
+      padding: 2px 0 2px 12px; margin: 6px 0;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .md-body code {
+      background: var(--md-sys-color-surface-container-high);
+      padding: 2px 6px; border-radius: 6px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 13px;
+    }
+    .md-body pre {
+      background: var(--md-sys-color-surface-container);
+      padding: 12px; border-radius: 12px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      overflow-x: auto; margin: 8px 0;
+    }
+    .md-body pre code { background: transparent; padding: 0; }
+    .md-body ul, .md-body ol { padding-left: 22px; margin: 6px 0; }
+    .md-body a { color: var(--md-sys-color-primary); text-decoration: underline; }
+    .md-spoiler {
+      background: var(--md-sys-color-on-surface); color: transparent;
+      border-radius: 6px; padding: 1px 6px; cursor: pointer;
+      user-select: none; transition: background 0.15s, color 0.15s;
+    }
+    .md-spoiler.revealed {
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      user-select: text;
+    }
 
     /* Tools, Calculator & Games */
-    .tools-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; align-items: start; }
+    .tools-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 14px; align-items: start; }
     .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-    .calc-btn { padding: 12px; font-size: 16px; font-weight: 600; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-variant); color: var(--text); cursor: pointer; }
-    .calc-btn.op { background: var(--primary); color: var(--on-primary); }
+    .calc-btn {
+      height: 46px; font-size: 16px; font-weight: 500; border-radius: 14px;
+      border: none; background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface); cursor: pointer;
+    }
+    .calc-btn.op {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container); font-weight: 600;
+    }
     .code-box {
-      background: var(--bg); padding: 10px; border-radius: 10px;
+      background: var(--md-sys-color-surface-container); padding: 10px; border-radius: 12px;
       font-family: monospace; font-size: 13px; white-space: pre-wrap;
-      word-break: break-all; border: 1px solid var(--border); margin: 8px 0;
+      word-break: break-all; border: 1px solid var(--md-sys-color-outline-variant); margin: 8px 0;
     }
     .reaction-box {
-      height: 120px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 16px; cursor: pointer; user-select: none; margin: 10px 0;
-      background: var(--surface-variant); color: var(--text); transition: background 0.15s;
+      height: 124px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      font-weight: 600; font-size: 16px; cursor: pointer; user-select: none; margin: 10px 0;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface); transition: background 0.15s;
     }
-    .reaction-box.wait { background: #d93025; color: #fff; }
-    .reaction-box.go { background: #188038; color: #fff; }
+    .reaction-box.wait { background: #b3261e; color: #fff; }
+    .reaction-box.go { background: #146c2e; color: #fff; }
 
-    /* Modal & Toast */
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 300; padding: 16px; }
+    /* Memory Game Grid */
+    .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+    .mem-card {
+      aspect-ratio: 1; border-radius: 14px;
+      background: var(--md-sys-color-surface-container-high); font-size: 20px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .mem-card.flipped {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    /* Material 3 Dialog & Snackbar */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: none; align-items: center; justify-content: center; z-index: 300; padding: 16px;
+    }
     .modal.open { display: flex; }
-    .modal-box { background: var(--surface); padding: 20px; border-radius: 20px; width: 100%; max-width: 360px; }
+    .modal-box {
+      background: var(--md-sys-color-surface-container-high);
+      padding: 24px; border-radius: 28px; width: 100%; max-width: 420px;
+      box-shadow: var(--md-elevation-2);
+    }
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #323232; color: #fff; padding: 10px 20px; border-radius: 24px;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: #303030; color: #f2f2f2; padding: 12px 20px; border-radius: 8px;
       font-size: 14px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 400;
+      max-width: 90vw; text-align: center; box-shadow: var(--md-elevation-2);
     }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 
-  <!-- แถบด้านบน -->
+  <!-- Material 3 Top App Bar -->
   <header>
     <div class="header-left">
-      <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="เมนูหลัก">
+      <button class="m3-icon-btn m3-ripple" onclick="toggleDrawer(true)" aria-label="เมนูหลัก">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
           <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
         </svg>
@@ -173,20 +365,32 @@
     </div>
 
     <div class="header-right">
-      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="สลับโหมดสี"></button>
-      <button class="icon-btn" id="adminBtn" onclick="handleAdminClick()" aria-label="ผู้ดูแลระบบ"></button>
+      <button class="m3-icon-btn m3-ripple" id="themeBtn" onclick="toggleTheme()" aria-label="สลับโหมดสี"></button>
+      <button class="m3-icon-btn m3-ripple" id="adminBtn" onclick="handleAdminClick()" aria-label="ผู้ดูแลระบบ"></button>
     </div>
   </header>
 
-  <!-- เมนูด้านข้าง (Navigation Drawer) -->
+  <!-- Material 3 Navigation Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <nav class="drawer" id="drawer">
-    <div class="drawer-header">เมนูหลัก</div>
+    <div class="drawer-header">15tool Workspace</div>
     <div class="user-chip" id="drawerUserStatus">สถานะ: ยังไม่ได้ลงชื่อเข้าใช้</div>
-    <button class="nav-item" id="nav-tools" onclick="switchTab('tools')">ศูนย์รวมเครื่องมือ</button>
-    <button class="nav-item" id="nav-board" onclick="switchTab('board')">เว็บบอร์ดพูดคุย</button>
-    <button class="nav-item" id="nav-games" onclick="switchTab('games')">หมวดแก้เบื่อ & มินิเกม</button>
-    <button class="nav-item active" id="nav-account" onclick="switchTab('account')">ลงชื่อเข้าใช้ / บัญชี</button>
+    <button class="nav-item m3-ripple" id="nav-tools" onclick="switchTab('tools')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+      ศูนย์รวมเครื่องมือ
+    </button>
+    <button class="nav-item m3-ripple" id="nav-board" onclick="switchTab('board')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+      เว็บบอร์ดพูดคุย
+    </button>
+    <button class="nav-item m3-ripple" id="nav-games" onclick="switchTab('games')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      หมวดแก้เบื่อ & มินิเกม
+    </button>
+    <button class="nav-item m3-ripple active" id="nav-account" onclick="switchTab('account')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      ลงชื่อเข้าใช้ / บัญชี
+    </button>
   </nav>
 
   <!-- พื้นที่เนื้อหาหลัก -->
@@ -195,21 +399,47 @@
     <div id="appContent"></div>
   </main>
 
-  <!-- หน้าต่างเข้าสู่ระบบ Admin -->
+  <!-- Material 3 Dialog: ยืนยัน Admin -->
   <div class="modal" id="adminModal">
     <div class="modal-box">
-      <h3 style="margin-bottom: 12px;">ยืนยันสิทธิ์ผู้ดูแลระบบ</h3>
-      <input type="password" id="adminPassInput" placeholder="กรอกรหัสผ่าน">
-      <div style="display: flex; gap: 8px; justify-content: flex-end;">
-        <button class="btn btn-tonal" onclick="closeAdminModal()">ยกเลิก</button>
-        <button class="btn" onclick="verifyAdmin()">ยืนยัน</button>
+      <h3 style="margin-bottom: 8px; font-weight: 500;">ยืนยันสิทธิ์ผู้ดูแลระบบ</h3>
+      <p style="font-size: 13px; color: var(--md-sys-color-on-surface-variant); margin-bottom: 14px;">กรอกรหัสผ่านผู้ดูแลเพื่อจัดการระบบ</p>
+      <input type="password" id="adminPassInput" placeholder="รหัสผ่าน Admin" onkeydown="if(event.key==='Enter') verifyAdmin()">
+      <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px;">
+        <button class="btn btn-outlined m3-ripple" onclick="closeAdminModal()">ยกเลิก</button>
+        <button class="btn m3-ripple" onclick="verifyAdmin()">ยืนยัน</button>
       </div>
     </div>
   </div>
 
-  <!-- แถบแจ้งเตือน -->
+  <!-- Material 3 Dialog: แชร์กระทู้ -->
+  <div class="modal" id="shareModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom: 8px; font-weight: 500;">แชร์กระทู้</h3>
+      <p style="font-size: 13px; color: var(--md-sys-color-on-surface-variant); margin-bottom: 12px;">
+        แชร์ลิงก์สำหรับเปิดในเครื่องนี้ หรือคัดลอก "รหัสกระทู้" ส่งให้เพื่อนนำเข้าบนเครื่องอื่นได้ทันที
+      </p>
+      <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">ลิงก์กระทู้โดยตรง (URL)</label>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input type="text" id="shareUrlInput" readonly style="margin:0;font-size:12px;">
+        <button class="btn m3-ripple" onclick="copyTextField('shareUrlInput', 'คัดลอกลิงก์แล้ว')">คัดลอก</button>
+      </div>
+      <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">รหัสข้อมูลกระทู้ (สำหรับส่งข้ามเครื่อง)</label>
+      <div style="display:flex;gap:6px;margin-bottom:16px;">
+        <input type="text" id="shareCodeInput" readonly style="margin:0;font-size:12px;">
+        <button class="btn btn-tonal m3-ripple" onclick="copyTextField('shareCodeInput', 'คัดลอกรหัสกระทู้แล้ว')">คัดลอก</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:8px;">
+        <button class="btn btn-outlined m3-ripple" onclick="nativeShareThread()">แชร์ผ่านแอป...</button>
+        <button class="btn m3-ripple" onclick="closeShareModal()">เสร็จสิ้น</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Material 3 Snackbar -->
   <div class="toast" id="toast"></div>
-    <script>
+
+  <script>
     const ICONS = {
       moon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
       sun: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -217,22 +447,71 @@
       shieldCheck: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>'
     };
 
+    const PRESET_COLORS = [
+      { name: 'แดงสด', hex: '#ef4444' },
+      { name: 'ส้ม', hex: '#f97316' },
+      { name: 'เหลืองทอง', hex: '#eab308' },
+      { name: 'เขียวมรกต', hex: '#22c55e' },
+      { name: 'เขียวมิ้นต์', hex: '#14b8a6' },
+      { name: 'ฟ้าสดใส', hex: '#0ea5e9' },
+      { name: 'น้ำเงิน', hex: '#3b82f6' },
+      { name: 'ม่วงคราม', hex: '#6366f1' },
+      { name: 'ม่วงสด', hex: '#a855f7' },
+      { name: 'ชมพู', hex: '#ec4899' },
+      { name: 'เทาเงิน', hex: '#94a3b8' },
+      { name: 'ขาว', hex: '#ffffff' }
+    ];
+
     const CATEGORIES = ['ทั้งหมด', 'ทั่วไป', 'พูดคุย / ถามตอบ', 'แจกโค้ด / เครื่องมือ', 'ปรับแต่งมือถือ'];
     let selectedCategory = 'ทั้งหมด';
+    let sortBy = 'newest';
     let isAdmin = sessionStorage.getItem('isAdmin') === 'true';
     let currentUser = localStorage.getItem('currentUser') || '';
     let currentTab = (isAdmin || currentUser) ? 'tools' : 'account';
     let currentThreadId = null;
+    let sharedThreadTarget = null;
 
-    let threads = JSON.parse(localStorage.getItem('threads')) || [
-      { id: 1, category: 'ทั่วไป', title: 'ยินดีต้อนรับ', author: 'Admin', content: 'ยินดีต้อนรับเข้าสู่เว็บ 15tool ยินดีที่ให้ใช้บริการครับ ผู้ใช้ทั่วไปแอด username (ชื่อผู้ใช้) ส่วน admin ใส่รหัสตรงมุมขวาสุดนะครับ ขอบคุณที่ใช้บริการครับ\n Welcome to 15tool. We are happy to serve you. Regular users can add their username, while administrators can enter their password in the top right corner. Thank you for using our service.', replies: [] }
-    ];
+    const WELCOME_THREAD = {
+      id: 1,
+      category: 'ทั่วไป',
+      title: 'ยินดีต้อนรับ',
+      author: 'Admin',
+      pinned: true,
+      likes: 1,
+      createdAt: 'ปักหมุดระบบ',
+      content: 'ยินดีต้อนรับเข้าสู่เว็บ 15tool ยินดีที่ให้ใช้บริการครับ ผู้ใช้ทั่วไปแอด username (ชื่อผู้ใช้) ส่วน admin ใส่รหัสตรงมุมขวาสุดนะครับ ขอบคุณที่ใช้บริการครับ\n Welcome to 15tool. We are happy to serve you. Regular users can add their username, while administrators can enter their password in the top right corner. Thank you for using our service.',
+      replies: []
+    };
+
+    let threads = JSON.parse(localStorage.getItem('threads')) || [WELCOME_THREAD];
+    if (!threads.some(t => t.id === 1)) {
+      threads.unshift(WELCOME_THREAD);
+    }
 
     let tools = JSON.parse(localStorage.getItem('tools')) || [
       { id: 1, type: 'formula', name: 'คำนวณบวก VAT 7%', desc: 'กรอกราคาสินค้าเพื่อคำนวณราคารวมภาษี', value: 'x * 1.07' },
       { id: 2, type: 'random', name: 'สุ่มเมนูอาหารวันนี้', desc: 'สุ่มเลือกจากรายการที่กำหนดไว้', value: 'ข้าวมันไก่, กะเพราหมูสับ, ก๋วยเตี๋ยว, ข้าวผัด, ส้มตำ' },
       { id: 3, type: 'counter', name: 'เครื่องมือนับตัวอักษรและคำ', desc: 'วางข้อความเพื่อตรวจสอบจำนวนตัวอักษร', value: 'ready' }
     ];
+
+    // Global Material Ripple Listener
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('.m3-ripple');
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const wave = document.createElement('span');
+      wave.className = 'ripple-wave';
+      wave.style.width = wave.style.height = `${size}px`;
+      wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+      wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+      target.appendChild(wave);
+      setTimeout(() => wave.remove(), 520);
+    });
+
+    function saveThreads() {
+      localStorage.setItem('threads', JSON.stringify(threads));
+    }
 
     function isLoggedIn() {
       return isAdmin || Boolean(currentUser);
@@ -242,7 +521,7 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
+      setTimeout(() => t.classList.remove('show'), 2400);
     }
 
     function toggleDrawer(open) {
@@ -297,40 +576,298 @@
         sessionStorage.setItem('isAdmin', 'true');
         closeAdminModal();
         updateStatusUI();
-        switchTab('tools');
+        if (!currentThreadId) switchTab('tools');
+        else renderApp();
         showToast('เข้าสู่ระบบ Admin สำเร็จ');
       } else {
         showToast('รหัสผ่านไม่ถูกต้อง');
       }
     }
 
+    // --- Discord-Style Advanced Markdown Engine ---
     function parseMarkdown(text) {
-      let safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      safe = safe.replace(/```([\s\(\S\)]*?)```/g, '<pre><code>$1</code></pre>');
-      safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
-      safe = safe.replace(/^### (.*$)/gim, '<h3>$1</h3>');
-      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-      safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
-      return safe.replace(/\n/g, '<br>');
+      if (!text) return '';
+      const codeBlocks = [];
+      const inlineCodes = [];
+
+      // 1. ป้องกัน Code Block ไม่ให้โดนแปลงเป็น Markdown อื่น
+      let processed = text.replace(/```([\s\S]*?)```/g, (_, code) => {
+        const escaped = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        codeBlocks.push(`<pre><code>${escaped.replace(/^\n+|\n+$/g, '')}</code></pre>`);
+        return `\u0000CB${codeBlocks.length - 1}\u0000`;
+      });
+
+      // 2. ป้องกัน Inline Code
+      processed = processed.replace(/`([^`\n]+)`/g, (_, code) => {
+        const escaped = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        inlineCodes.push(`<code>${escaped}</code>`);
+        return `\u0000IC${inlineCodes.length - 1}\u0000`;
+      });
+
+      // 3. Escape HTML เพื่อความปลอดภัย
+      processed = processed.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+      // 4. ระบบเปลี่ยนสีข้อความ [color=#hex]ข้อความ[/color]
+      processed = processed.replace(/\[color=(#[0-9a-fA-F]{3,8})\]([\s\S]*?)\[\/color\]/g, '<span style="color:$1;">$2</span>');
+
+      // 5. ประมวลผลระดับบรรทัด (Headings, Subtext, Blockquote, Lists)
+      const lines = processed.split('\n');
+      const outLines = [];
+      let inUl = false, inOl = false;
+
+      const closeLists = () => {
+        if (inUl) { outLines.push('</ul>'); inUl = false; }
+        if (inOl) { outLines.push('</ol>'); inOl = false; }
+      };
+
+      for (let line of lines) {
+        if (/^### (.+)$/.test(line)) {
+          closeLists();
+          outLines.push(line.replace(/^### (.+)$/, '<h3>$1</h3>'));
+        } else if (/^## (.+)$/.test(line)) {
+          closeLists();
+          outLines.push(line.replace(/^## (.+)$/, '<h2>$1</h2>'));
+        } else if (/^# (.+)$/.test(line)) {
+          closeLists();
+          outLines.push(line.replace(/^# (.+)$/, '<h1>$1</h1>'));
+        } else if (/^-# (.+)$/.test(line)) {
+          closeLists();
+          outLines.push(line.replace(/^-# (.+)$/, '<span class="md-subtext">$1</span>'));
+        } else if (/^&gt; (.+)$/.test(line)) {
+          closeLists();
+          outLines.push(line.replace(/^&gt; (.+)$/, '<blockquote>$1</blockquote>'));
+        } else if (/^[-*] (.+)$/.test(line)) {
+          if (inOl) { outLines.push('</ol>'); inOl = false; }
+          if (!inUl) { outLines.push('<ul>'); inUl = true; }
+          outLines.push(line.replace(/^[-*] (.+)$/, '<li>$1</li>'));
+        } else if (/^\d+\. (.+)$/.test(line)) {
+          if (inUl) { outLines.push('</ul>'); inUl = false; }
+          if (!inOl) { outLines.push('<ol>'); inOl = true; }
+          outLines.push(line.replace(/^\d+\. (.+)$/, '<li>$1</li>'));
+        } else {
+          closeLists();
+          outLines.push(line);
+        }
+      }
+      closeLists();
+      processed = outLines.join('\n');
+
+      // 6. Inline Formatting แบบ Discord
+      processed = processed
+        .replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+        .replace(/__([^_]+)__/g, '<u>$1</u>')
+        .replace(/~~([^~]+)~~/g, '<del>$1</del>')
+        .replace(/\|\|([^|]+)\|\|/g, '<span class="md-spoiler" onclick="this.classList.toggle(\'revealed\')" title="คลิกเพื่อเปิด/ซ่อนข้อความ">$1</span>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+      // แปลงขึ้นบรรทัดใหม่เฉพาะส่วนที่ไม่ใช่ Block HTML
+      processed = processed.replace(/\n/g, '<br>').replace(/(<\/h[123]>|<\/blockquote>|<\/ul>|<\/ol>|<\/pre>|<\/span>)\s*<br>/g, '$1');
+
+      // 7. คืนค่า Code Blocks และ Inline Codes
+      processed = processed.replace(/\u0000CB(\d+)\u0000/g, (_, idx) => codeBlocks[idx]);
+      processed = processed.replace(/\u0000IC(\d+)\u0000/g, (_, idx) => inlineCodes[idx]);
+
+      return processed;
     }
 
     function insertMd(targetId, prefix, suffix) {
       const el = document.getElementById(targetId);
+      if (!el) return;
       const start = el.selectionStart;
       const end = el.selectionEnd;
       const selected = el.value.substring(start, end) || 'ข้อความ';
       el.value = el.value.substring(0, start) + prefix + selected + suffix + el.value.substring(end);
       el.focus();
+      el.setSelectionRange(start + prefix.length, start + prefix.length + selected.length);
     }
 
+    function toggleColorPopover(editorKey) {
+      const pop = document.getElementById('colorPop-' + editorKey);
+      if (pop) pop.classList.toggle('open');
+    }
+
+    function applyTextColor(targetId, hex, editorKey) {
+      let cleanHex = hex.trim();
+      if (!cleanHex.startsWith('#')) cleanHex = '#' + cleanHex;
+      if (!/^#[0-9a-fA-F]{3,8}$/.test(cleanHex)) {
+        return showToast('รหัสสี Hex ไม่ถูกต้อง (เช่น #ff5252)');
+      }
+      insertMd(targetId, `[color=${cleanHex}]`, `[/color]`);
+      const pop = document.getElementById('colorPop-' + editorKey);
+      if (pop) pop.classList.remove('open');
+    }
+
+    function toggleMdPreview(editorKey, textareaId) {
+      const ta = document.getElementById(textareaId);
+      const pv = document.getElementById('preview-' + editorKey);
+      const btn = document.getElementById('pvBtn-' + editorKey);
+      const showingPreview = pv.style.display === 'block';
+      if (showingPreview) {
+        pv.style.display = 'none';
+        ta.style.display = 'block';
+        btn.classList.remove('active');
+        btn.textContent = 'พรีวิว';
+      } else {
+        pv.innerHTML = parseMarkdown(ta.value || '*ยังไม่มีข้อความสำหรับแสดงตัวอย่าง*');
+        ta.style.display = 'none';
+        pv.style.display = 'block';
+        btn.classList.add('active');
+        btn.textContent = 'แก้ไข';
+      }
+    }
+
+    function renderRichEditor(editorKey, textareaId, placeholder, rows = 3) {
+      return `
+        <div class="md-editor-box">
+          <div class="md-toolbar">
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','**','**')" title="ตัวหนา"><b>B</b></button>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','*','*')" title="ตัวเอียง"><i>I</i></button>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','__','__')" title="ขีดเส้นใต้"><u>U</u></button>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','~~','~~')" title="ขีดฆ่า"><s>S</s></button>
+            <div class="md-divider"></div>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','# ','')" title="หัวข้อใหญ่">H1</button>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','## ','')" title="หัวข้อกลาง">H2</button>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','-# ','')" title="ข้อความตัวเล็ก">Sub</button>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','> ','')" title="อ้างอิง">อ้างอิง</button>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','- ','')" title="รายการ">รายการ</button>
+            <div class="md-divider"></div>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','||','||')" title="ซ่อนข้อความแบบ Discord">Spoiler</button>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','\`','\`')" title="โค้ดสั้น">Code</button>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','\`\`\`\\n','\\n\`\`\`')" title="กล่องโค้ด">Block</button>
+            <button type="button" class="md-btn" onclick="insertMd('${textareaId}','[ชื่อลิงก์](','https://)')" title="แทรกลิงก์">ลิงก์</button>
+            <div class="md-divider"></div>
+            <button type="button" class="md-btn" onclick="toggleColorPopover('${editorKey}')" style="color:var(--md-sys-color-primary);">🎨 สีข้อความ</button>
+            <button type="button" class="md-btn" id="pvBtn-${editorKey}" onclick="toggleMdPreview('${editorKey}','${textareaId}')" style="margin-left:auto;">พรีวิว</button>
+          </div>
+
+          <div class="color-popover" id="colorPop-${editorKey}">
+            <div class="color-swatches">
+              <span style="font-size:12px;font-weight:500;">สีแนะนำ:</span>
+              ${PRESET_COLORS.map(c => `
+                <button type="button" class="swatch-btn" style="background:${c.hex};" title="${c.name} (${c.hex})"
+                  onclick="applyTextColor('${textareaId}','${c.hex}','${editorKey}')"></button>
+              `).join('')}
+            </div>
+            <div class="hex-row">
+              <span style="font-size:12px;font-weight:500;">กำหนดเอง (Hex):</span>
+              <input type="color" id="picker-${editorKey}" value="#0b57d0"
+                oninput="document.getElementById('hex-${editorKey}').value=this.value"
+                style="width:36px;height:30px;padding:2px;margin:0;cursor:pointer;border-radius:8px;">
+              <input type="text" id="hex-${editorKey}" value="#0b57d0" placeholder="#RRGGBB"
+                style="width:105px;height:30px;padding:4px 8px;margin:0;font-family:monospace;font-size:12px;">
+              <button type="button" class="btn btn-sm m3-ripple"
+                onclick="applyTextColor('${textareaId}', document.getElementById('hex-${editorKey}').value, '${editorKey}')">ใช้สีนี้</button>
+            </div>
+          </div>
+
+          <textarea id="${textareaId}" rows="${rows}" placeholder="${placeholder}"></textarea>
+          <div id="preview-${editorKey}" class="md-preview-pane md-body" style="display:none;"></div>
+        </div>
+      `;
+    }
+
+    // --- ระบบแชร์และนำเข้ากระทู้ ---
+    function openShareModal(id) {
+      const t = threads.find(x => x.id === id);
+      if (!t) return;
+      sharedThreadTarget = t;
+
+      const baseUrl = window.location.href.split('#')[0];
+      const shareUrl = `${baseUrl}#thread=${t.id}`;
+      const payload = { v: 1, category: t.category, title: t.title, author: t.author, content: t.content };
+      const encodedCode = '15T-' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+
+      document.getElementById('shareUrlInput').value = shareUrl;
+      document.getElementById('shareCodeInput').value = encodedCode;
+      document.getElementById('shareModal').classList.add('open');
+    }
+
+    function closeShareModal() {
+      document.getElementById('shareModal').classList.remove('open');
+    }
+
+    function copyTextField(inputId, msg) {
+      const el = document.getElementById(inputId);
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      showToast(msg);
+    }
+
+    async function nativeShareThread() {
+      if (!sharedThreadTarget) return;
+      const url = document.getElementById('shareUrlInput').value;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: sharedThreadTarget.title + ' - 15tool',
+            text: `อ่านกระทู้ "${sharedThreadTarget.title}" โดย ${sharedThreadTarget.author}`,
+            url: url
+          });
+        } catch {}
+      } else {
+        copyTextField('shareUrlInput', 'เบราว์เซอร์ไม่รองรับเมนูแชร์ คัดลอกลิงก์ให้แล้ว');
+      }
+    }
+
+    function importThreadFromCode() {
+      const raw = document.getElementById('importCodeInput').value.trim();
+      if (!raw.startsWith('15T-')) return showToast('รูปแบบรหัสกระทู้ไม่ถูกต้อง');
+      try {
+        const jsonStr = decodeURIComponent(escape(atob(raw.slice(4))));
+        const data = JSON.parse(jsonStr);
+        if (!data.title) throw new Error();
+        const newId = Date.now();
+        threads.unshift({
+          id: newId,
+          category: data.category || 'ทั่วไป',
+          title: data.title,
+          author: data.author || 'ไม่ระบุชื่อ',
+          content: data.content || '',
+          likes: 0,
+          pinned: false,
+          createdAt: 'นำเข้าเมื่อ ' + getNowString(),
+          replies: []
+        });
+        saveThreads();
+        currentThreadId = newId;
+        renderApp();
+        showToast('นำเข้ากระทู้สำเร็จ!');
+      } catch {
+        showToast('ไม่สามารถถอดรหัสกระทู้ได้');
+      }
+    }
+
+    function checkUrlHash() {
+      const hash = window.location.hash;
+      if (hash.startsWith('#thread=')) {
+        const tid = Number(hash.replace('#thread=', ''));
+        const found = threads.find(x => x.id === tid);
+        if (found) {
+          currentTab = 'board';
+          currentThreadId = tid;
+          document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+          document.getElementById('nav-board').classList.add('active');
+          document.getElementById('headerTitle').textContent = 'เว็บบอร์ดพูดคุย';
+        }
+      }
+    }
+
+    function getNowString() {
+      const d = new Date();
+      return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' +
+             d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // --- เครื่องมือ ---
     function updateToolPlaceholder() {
       const type = document.getElementById('toolType').value;
       const valInput = document.getElementById('toolValue');
       valInput.style.display = (type === 'counter') ? 'none' : 'block';
-      if (type === 'url') valInput.placeholder = 'ใส่ลิงก์ URL (เช่น https://example.com)';
+      if (type === 'url') valInput.placeholder = 'ใส่ลิงก์ URL (เช่น [https://example.com](https://example.com))';
       else if (type === 'formula') valInput.placeholder = 'ใส่สูตรโดยใช้ x เป็นตัวแปร (เช่น x * 1.07)';
-      else if (type === 'random') valInput.placeholder = 'ใส่ตัวเลือกคั่นด้วยลูกน้ำ (เช่น ตัวเลือก 1, ตัวเลือก 2, ตัวเลือก 3)';
+      else if (type === 'random') valInput.placeholder = 'ใส่ตัวเลือกคั่นด้วยลูกน้ำ (เช่น ตัวเลือก 1, ตัวเลือก 2)';
       else valInput.placeholder = 'ใส่ข้อความหรือโค้ดที่ต้องการให้กดคัดลอก';
     }
 
@@ -376,7 +913,16 @@
       const noSpace = txt.replace(/\s/g, '').length;
       document.getElementById('c-out-' + id).textContent = `ทั้งหมด: ${chars} ตัวอักษร (ไม่รวมเว้นวรรค: ${noSpace})`;
     }
-        function switchTab(tab) {
+
+    function generatePassword() {
+      const len = Math.min(32, Math.max(6, parseInt(document.getElementById('pwLen').value) || 12));
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+      let pw = '';
+      for (let i = 0; i < len; i++) pw += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('pwOut').value = pw;
+    }
+
+    function switchTab(tab) {
       if (tab !== 'account' && !isLoggedIn()) {
         toggleDrawer(false);
         showToast('กรุณาลงชื่อเข้าใช้ก่อนใช้งานฟีเจอร์นี้');
@@ -384,6 +930,7 @@
       }
       currentTab = tab;
       currentThreadId = null;
+      history.replaceState(null, '', window.location.pathname);
       toggleDrawer(false);
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       document.getElementById('nav-' + tab).classList.add('active');
@@ -397,39 +944,40 @@
       const container = document.getElementById('appContent');
       const query = document.getElementById('searchInput').value.toLowerCase();
 
-      if (!isLoggedIn() && currentTab !== 'account') {
+      if (!isLoggedIn() && currentTab !== 'account' && !(currentTab === 'board' && currentThreadId)) {
         currentTab = 'account';
       }
 
-      // 1. หน้าลงชื่อเข้าใช้ (บังคับเข้าก่อนใช้ฟีเจอร์อื่น)
+      // 1. หน้าลงชื่อเข้าใช้
       if (currentTab === 'account') {
         container.innerHTML = `
-          <div class="card" style="max-width:420px;margin:20px auto;">
-            <h3 style="margin-bottom:6px;">ลงชื่อเข้าใช้เพื่อเริ่มต้นใช้งาน</h3>
-            <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
-              กรุณาตั้งชื่อผู้ใช้ของคุณก่อนเข้าใช้งานศูนย์รวมเครื่องมือ เว็บบอร์ด และมินิเกมทั้งหมด
+          <div class="card" style="max-width:440px;margin:24px auto;padding:24px;">
+            <h3 style="margin-bottom:6px;font-weight:500;">ลงชื่อเข้าใช้เพื่อเริ่มต้นใช้งาน</h3>
+            <p style="font-size:13.5px;color:var(--md-sys-color-on-surface-variant);margin-bottom:16px;">
+              ตั้งชื่อผู้ใช้ของคุณเพื่อเข้าใช้งานศูนย์รวมเครื่องมือ เว็บบอร์ด และมินิเกมทั้งหมด
             </p>
             ${currentUser ? `
-              <div class="user-chip" style="margin-bottom:12px;">เข้าสู่ระบบในชื่อ: <strong>${currentUser}</strong></div>
+              <div class="user-chip" style="margin-bottom:16px;">เข้าสู่ระบบในชื่อ: <strong>${currentUser}</strong></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn" onclick="switchTab('tools')">ไปที่หน้าเครื่องมือ</button>
-                <button class="btn btn-danger" onclick="logoutUser()">ออกจากระบบ</button>
+                <button class="btn m3-ripple" onclick="switchTab('tools')">ศูนย์รวมเครื่องมือ</button>
+                <button class="btn btn-tonal m3-ripple" onclick="switchTab('board')">เว็บบอร์ด</button>
+                <button class="btn btn-danger m3-ripple" onclick="logoutUser()">ออกจากระบบ</button>
               </div>
             ` : `
               <input type="text" id="loginUsername" placeholder="กรอกชื่อผู้ใช้ที่ต้องการ..." onkeydown="if(event.key==='Enter') loginUser()">
-              <button class="btn" style="width:100%;justify-content:center;" onclick="loginUser()">เข้าสู่ระบบและปลดล็อกฟีเจอร์</button>
+              <button class="btn m3-ripple" style="width:100%;" onclick="loginUser()">เข้าสู่ระบบและปลดล็อกฟีเจอร์</button>
             `}
           </div>`;
         return;
       }
 
-      // 2. หน้าศูนย์รวมเครื่องมือ (รวมเครื่องคิดเลข)
+      // 2. หน้าศูนย์รวมเครื่องมือ
       if (currentTab === 'tools') {
         const filtered = tools.filter(t => t.name.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query));
         container.innerHTML = `
           ${isAdmin ? `
             <div class="card admin-panel">
-              <h4 style="margin-bottom:10px;">+ สร้างเครื่องมือใหม่ (Admin)</h4>
+              <h4 style="margin-bottom:10px;font-weight:500;">+ สร้างเครื่องมือใหม่ (Admin)</h4>
               <select id="toolType" onchange="updateToolPlaceholder()">
                 <option value="url">ปุ่มเปิดลิงก์ (URL)</option>
                 <option value="formula">เครื่องคิดเลขสูตรด่วน (ใช้ตัวแปร x)</option>
@@ -439,38 +987,53 @@
               </select>
               <input type="text" id="toolName" placeholder="ชื่อเครื่องมือ">
               <input type="text" id="toolDesc" placeholder="คำอธิบายสั้นๆ">
-              <input type="text" id="toolValue" placeholder="ใส่ลิงก์ URL (เช่น https://example.com)">
-              <button class="btn" onclick="addTool()">บันทึกและสร้างเครื่องมือ</button>
+              <input type="text" id="toolValue" placeholder="ใส่ลิงก์ URL (เช่น [https://example.com](https://example.com))">
+              <button class="btn m3-ripple" onclick="addTool()">บันทึกและสร้างเครื่องมือ</button>
             </div>` : ''}
 
           <div class="tools-layout">
-            <div class="card">
-              <h4 style="margin-bottom:4px;">เครื่องคิดเลขมาตรฐาน</h4>
-              <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">รองรับคีย์บอร์ด PC</p>
-              <input type="text" id="calcDisplay" readonly style="text-align:right;font-size:22px;font-weight:bold;margin-bottom:4px;">
-              <div class="calc-grid">
-                ${['7','8','9','/','4','5','6','*','1','2','3','-','C','0','=','+'].map(k => 
-                  `<button class="calc-btn ${['/','*','-','+','='].includes(k)?'op':''}" onclick="pressCalc('${k}')">${k}</button>`
-                ).join('')}
+            <div>
+              <div class="card">
+                <h4 style="margin-bottom:4px;font-weight:500;">เครื่องคิดเลขมาตรฐาน</h4>
+                <p style="font-size:12px;color:var(--md-sys-color-on-surface-variant);margin-bottom:8px;">รองรับคีย์บอร์ด PC</p>
+                <input type="text" id="calcDisplay" readonly style="text-align:right;font-size:22px;font-weight:600;margin-bottom:4px;">
+                <div class="calc-grid">
+                  ${['7','8','9','/','4','5','6','*','1','2','3','-','C','0','=','+'].map(k => 
+                    `<button class="calc-btn m3-ripple ${['/','*','-','+','='].includes(k)?'op':''}" onclick="pressCalc('${k}')">${k}</button>`
+                  ).join('')}
+                </div>
+              </div>
+
+              <div class="card">
+                <h4 style="margin-bottom:4px;font-weight:500;">สุ่มรหัสผ่านปลอดภัย</h4>
+                <p style="font-size:12px;color:var(--md-sys-color-on-surface-variant);margin-bottom:10px;">กำหนดความยาวตัวอักษร (6-32)</p>
+                <div style="display:flex;gap:8px;margin-bottom:10px;">
+                  <input type="number" id="pwLen" value="12" min="6" max="32" style="width:90px;margin:0;">
+                  <button class="btn m3-ripple" onclick="generatePassword()">สุ่มรหัสผ่าน</button>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <input type="text" id="pwOut" readonly placeholder="กดปุ่มสุ่ม..." style="margin:0;font-family:monospace;">
+                  <button class="btn btn-tonal m3-ripple" onclick="copyTextField('pwOut','คัดลอกรหัสผ่านแล้ว')">คัดลอก</button>
+                </div>
               </div>
             </div>
 
             <div>
               ${filtered.map(t => {
                 let bodyHtml = '';
-                if (t.type === 'url') bodyHtml = `<a href="${t.value}" target="_blank" class="btn" style="text-decoration:none;">เปิดใช้งาน</a>`;
-                else if (t.type === 'formula') bodyHtml = `<input type="number" id="f-input-${t.id}" placeholder="กรอกค่า x..."><button class="btn" onclick="runFormula(${t.id}, '${t.value.replace(/'/g, "\\'")}')">คำนวณ</button><p id="f-out-${t.id}" style="margin-top:8px;font-weight:600;font-size:14px;">ผลลัพธ์: -</p>`;
-                else if (t.type === 'random') bodyHtml = `<button class="btn" onclick="runRandomTool(${t.id}, '${t.value.replace(/'/g, "\\'")}')">กดสุ่ม</button><p id="r-out-${t.id}" style="margin-top:8px;font-weight:600;font-size:14px;">ผลสุ่มที่ได้: -</p>`;
-                else if (t.type === 'counter') bodyHtml = `<textarea id="c-input-${t.id}" rows="2" placeholder="พิมพ์หรือวางข้อความ..." oninput="runCounterTool(${t.id})"></textarea><p id="c-out-${t.id}" style="font-size:13px;color:var(--text-muted);">ทั้งหมด: 0 ตัวอักษร</p>`;
-                else bodyHtml = `<div class="code-box">${t.value}</div><button class="btn btn-tonal" onclick="navigator.clipboard.writeText(\`${t.value.replace(/`/g, '\\`')}\`);showToast('คัดลอกแล้ว')">คัดลอกข้อความ</button>`;
+                if (t.type === 'url') bodyHtml = `<a href="${t.value}" target="_blank" class="btn m3-ripple" style="text-decoration:none;">เปิดใช้งาน</a>`;
+                else if (t.type === 'formula') bodyHtml = `<input type="number" id="f-input-${t.id}" placeholder="กรอกค่า x..."><button class="btn m3-ripple" onclick="runFormula(${t.id}, '${t.value.replace(/'/g, "\\'")}')">คำนวณ</button><p id="f-out-${t.id}" style="margin-top:8px;font-weight:600;font-size:14px;">ผลลัพธ์: -</p>`;
+                else if (t.type === 'random') bodyHtml = `<button class="btn m3-ripple" onclick="runRandomTool(${t.id}, '${t.value.replace(/'/g, "\\'")}')">กดสุ่ม</button><p id="r-out-${t.id}" style="margin-top:8px;font-weight:600;font-size:14px;">ผลสุ่มที่ได้: -</p>`;
+                else if (t.type === 'counter') bodyHtml = `<textarea id="c-input-${t.id}" rows="2" placeholder="พิมพ์หรือวางข้อความ..." oninput="runCounterTool(${t.id})"></textarea><p id="c-out-${t.id}" style="font-size:13px;color:var(--md-sys-color-on-surface-variant);">ทั้งหมด: 0 ตัวอักษร</p>`;
+                else bodyHtml = `<div class="code-box">${t.value}</div><button class="btn btn-tonal m3-ripple" onclick="navigator.clipboard.writeText(\`${t.value.replace(/`/g, '\\`')}\`);showToast('คัดลอกแล้ว')">คัดลอกข้อความ</button>`;
 
                 return `
                   <div class="card">
                     <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
-                      <h4>${t.name}</h4>
-                      ${isAdmin ? `<button class="btn btn-danger" onclick="deleteTool(${t.id})">ลบ</button>` : ''}
+                      <h4 style="font-weight:500;">${t.name}</h4>
+                      ${isAdmin ? `<button class="btn btn-danger btn-sm m3-ripple" onclick="deleteTool(${t.id})">ลบ</button>` : ''}
                     </div>
-                    <p style="font-size:13px;color:var(--text-muted);margin:4px 0 10px;">${t.desc}</p>
+                    <p style="font-size:13px;color:var(--md-sys-color-on-surface-variant);margin:4px 0 10px;">${t.desc}</p>
                     ${bodyHtml}
                   </div>`;
               }).join('')}
@@ -478,70 +1041,106 @@
           </div>`;
       }
 
-      // 3. หน้าเว็บบอร์ด (หมวดหมู่ + Markdown)
+      // 3. หน้าเว็บบอร์ด (Discord Markdown + สีข้อความ + แชร์)
       else if (currentTab === 'board') {
         if (currentThreadId) {
           const t = threads.find(x => x.id === currentThreadId);
+          if (!t) {
+            currentThreadId = null;
+            return renderApp();
+          }
           container.innerHTML = `
-            <button class="btn btn-tonal" style="margin-bottom:12px;" onclick="currentThreadId=null;renderApp()">ย้อนกลับ</button>
-            <div class="card">
-              <span class="badge">${t.category || 'ทั่วไป'}</span>
-              <h3 style="margin-top:6px;">${t.title}</h3>
-              <p style="font-size:12px;color:var(--text-muted);margin:4px 0 12px;">โดย ${t.author}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;">
+              <button class="btn btn-outlined m3-ripple" onclick="exitThreadView()">← ย้อนกลับ</button>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-tonal m3-ripple" onclick="likeThread(${t.id})">👍 ถูกใจ (${t.likes || 0})</button>
+                <button class="btn m3-ripple" onclick="openShareModal(${t.id})">แชร์กระทู้</button>
+              </div>
+            </div>
+            <div class="card ${t.pinned ? 'pinned' : ''}">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                ${t.pinned ? '<span class="badge badge-pin">📌 ปักหมุด</span>' : ''}
+                <span class="badge">${t.category || 'ทั่วไป'}</span>
+              </div>
+              <h2 style="margin-top:8px;font-weight:600;">${t.title}</h2>
+              <p style="font-size:12.5px;color:var(--md-sys-color-on-surface-variant);margin:4px 0 14px;">โดย ${t.author} • ${t.createdAt || 'เมื่อสักครู่'}</p>
               <div class="md-body">${parseMarkdown(t.content)}</div>
             </div>
-            <h4 style="margin:12px 0;">ความคิดเห็น (${t.replies.length})</h4>
+            <h4 style="margin:14px 4px 10px;font-weight:500;">ความคิดเห็น (${t.replies.length})</h4>
             ${t.replies.map((r, i) => `
               <div class="card" style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
                 <div class="md-body">${parseMarkdown(r)}</div>
-                ${isAdmin ? `<button class="btn btn-danger" onclick="deleteReply(${t.id},${i})">ลบ</button>` : ''}
+                ${isAdmin ? `<button class="btn btn-danger btn-sm m3-ripple" onclick="deleteReply(${t.id},${i})">ลบ</button>` : ''}
               </div>`).join('')}
-            <div class="card">
-              <div class="md-toolbar">
-                <button class="md-btn" onclick="insertMd('replyInput','**','**')">ตัวหนา</button>
-                <button class="md-btn" onclick="insertMd('replyInput','*','*')">ตัวเอียง</button>
-                <button class="md-btn" onclick="insertMd('replyInput','\`','\`')">โค้ด</button>
-                <button class="md-btn" onclick="insertMd('replyInput','[ชื่อลิงก์](','https://)')">ลิงก์</button>
-              </div>
-              <textarea id="replyInput" rows="2" placeholder="เขียนความคิดเห็น (รองรับ Markdown)..."></textarea>
-              <button class="btn" onclick="addReply(${t.id})">ส่งความคิดเห็น</button>
-            </div>`;
+            ${isLoggedIn() ? `
+              <div class="card">
+                <h4 style="margin-bottom:8px;font-weight:500;font-size:14px;">ร่วมแสดงความคิดเห็น</h4>
+                ${renderRichEditor('replyEditor', 'replyInput', 'เขียนความคิดเห็น (รองรับ Markdown แบบ Discord และสีข้อความ)...', 2)}
+                <button class="btn m3-ripple" onclick="addReply(${t.id})">ส่งความคิดเห็น</button>
+              </div>` : `
+              <div class="card" style="text-align:center;">
+                <p style="font-size:13px;color:var(--md-sys-color-on-surface-variant);margin-bottom:10px;">เข้าสู่ระบบเพื่อร่วมแสดงความคิดเห็น</p>
+                <button class="btn m3-ripple" onclick="switchTab('account')">ลงชื่อเข้าใช้</button>
+              </div>`}`;
           return;
         }
 
-        const filtered = threads.filter(t => 
+        let filtered = threads.filter(t => 
           (selectedCategory === 'ทั้งหมด' || (t.category || 'ทั่วไป') === selectedCategory) &&
-          t.title.toLowerCase().includes(query)
+          (t.title.toLowerCase().includes(query) || t.content.toLowerCase().includes(query))
         );
 
+        filtered.sort((a, b) => {
+          if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+          if (sortBy === 'popular') return (b.likes || 0) - (a.likes || 0);
+          return b.id - a.id;
+        });
+
         container.innerHTML = `
-          <div class="cat-bar">
-            ${CATEGORIES.map(c => `<button class="cat-pill ${selectedCategory===c?'active':''}" onclick="selectedCategory='${c}';renderApp()">${c}</button>`).join('')}
-          </div>
-          <div class="card">
-            <select id="newCat">
-              ${CATEGORIES.filter(c => c !== 'ทั้งหมด').map(c => `<option value="${c}">หมวดหมู่: ${c}</option>`).join('')}
-            </select>
-            <input type="text" id="newTitle" placeholder="หัวข้อกระทู้ใหม่">
-            <div class="md-toolbar">
-              <button class="md-btn" onclick="insertMd('newContent','**','**')">ตัวหนา</button>
-              <button class="md-btn" onclick="insertMd('newContent','*','*')">ตัวเอียง</button>
-              <button class="md-btn" onclick="insertMd('newContent','### ','')">หัวข้อย่อย</button>
-              <button class="md-btn" onclick="insertMd('newContent','\`','\`')">โค้ดสั้น</button>
-              <button class="md-btn" onclick="insertMd('newContent','\`\`\`\\n','\\n\`\`\`')">กล่องโค้ด</button>
-              <button class="md-btn" onclick="insertMd('newContent','[ข้อความ](','https://)')">ลิงก์</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div class="cat-bar" style="margin-bottom:0;flex:1;">
+              ${CATEGORIES.map(c => `<button class="cat-pill m3-ripple ${selectedCategory===c?'active':''}" onclick="selectedCategory='${c}';renderApp()">${selectedCategory===c?'✓ ':''}${c}</button>`).join('')}
             </div>
-            <textarea id="newContent" rows="3" placeholder="เขียนเนื้อหากระทู้ (กดปุ่มด้านบนหรือพิมพ์ Markdown เองได้)..."></textarea>
-            <button class="btn" onclick="addThread()">ตั้งกระทู้</button>
+            <select style="width:auto;margin:0;height:36px;padding:0 12px;font-size:13px;" onchange="sortBy=this.value;renderApp()">
+              <option value="newest" ${sortBy==='newest'?'selected':''}>เรียง: ล่าสุด</option>
+              <option value="popular" ${sortBy==='popular'?'selected':''}>เรียง: ยอดนิยม</option>
+            </select>
           </div>
-          ${filtered.map(t => `
-            <div class="card" style="cursor:pointer;" onclick="currentThreadId=${t.id};renderApp()">
-                          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                <span class="badge">${t.category || 'ทั่วไป'}</span>
-                ${isAdmin ? `<button class="btn btn-danger" onclick="event.stopPropagation();deleteThread(${t.id})">ลบ</button>` : ''}
+
+          <div class="card">
+            <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;">
+              <select id="newCat" style="margin-bottom:8px;">
+                ${CATEGORIES.filter(c => c !== 'ทั้งหมด').map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+              <input type="text" id="newTitle" placeholder="หัวข้อกระทู้ใหม่..." style="margin-bottom:8px;">
+            </div>
+            ${renderRichEditor('newThreadEditor', 'newContent', 'เขียนเนื้อหากระทู้... ใช้ # หัวข้อ, ||ซ่อนข้อความ||, > อ้างอิง, -# ตัวเล็ก หรือกด 🎨 เปลี่ยนสีข้อความ', 3)}
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <button class="btn m3-ripple" onclick="addThread()">โพสต์กระทู้</button>
+              <div style="display:flex;gap:6px;flex:1;max-width:340px;">
+                <input type="text" id="importCodeInput" placeholder="วางรหัสแชร์ (15T-...)" style="margin:0;height:36px;padding:0 12px;font-size:12px;">
+                <button class="btn btn-tonal btn-sm m3-ripple" onclick="importThreadFromCode()">นำเข้า</button>
               </div>
-              <h4>${t.title}</h4>
-              <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">โดย ${t.author} • ตอบกลับ ${t.replies.length} รายการ</p>
+            </div>
+          </div>
+
+          ${filtered.map(t => `
+            <div class="card m3-ripple ${t.pinned ? 'pinned' : ''}" style="cursor:pointer;" onclick="openThread(${t.id})">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+                <div style="display:flex;gap:6px;align-items:center;">
+                  ${t.pinned ? '<span class="badge badge-pin">📌 ปักหมุด</span>' : ''}
+                  <span class="badge">${t.category || 'ทั่วไป'}</span>
+                </div>
+                <div style="display:flex;gap:6px;" onclick="event.stopPropagation()">
+                  <button class="btn btn-tonal btn-sm m3-ripple" onclick="openShareModal(${t.id})">แชร์</button>
+                  ${isAdmin ? `<button class="btn btn-outlined btn-sm m3-ripple" onclick="togglePin(${t.id})">${t.pinned ? 'เลิกปักหมุด' : 'ปักหมุด'}</button>` : ''}
+                  ${isAdmin && t.id !== 1 ? `<button class="btn btn-danger btn-sm m3-ripple" onclick="deleteThread(${t.id})">ลบ</button>` : ''}
+                </div>
+              </div>
+              <h4 style="font-size:16px;font-weight:600;">${t.title}</h4>
+              <p style="font-size:12.5px;color:var(--md-sys-color-on-surface-variant);margin-top:4px;">
+                โดย ${t.author} • ${t.createdAt || ''} • 👍 ${t.likes || 0} • 💬 ${t.replies.length}
+              </p>
             </div>`).join('')}`;
       }
 
@@ -550,36 +1149,60 @@
         container.innerHTML = `
           <div class="tools-layout">
             <div class="card">
-              <h4>เป่ายิ้งฉุบกับบอท</h4>
-              <p style="font-size:13px;color:var(--text-muted);margin:4px 0 10px;">เลือกออกอาวุธเพื่อแข่งกับระบบ</p>
-              <div style="display:flex;gap:8px;margin-bottom:10px;">
-                <button class="btn btn-tonal" onclick="playRPS('ค้อน')">ค้อน</button>
-                <button class="btn btn-tonal" onclick="playRPS('กรรไกร')">กรรไกร</button>
-                <button class="btn btn-tonal" onclick="playRPS('กระดาษ')">กระดาษ</button>
+              <h4 style="font-weight:500;">เป่ายิ้งฉุบกับบอท</h4>
+              <p style="font-size:13px;color:var(--md-sys-color-on-surface-variant);margin:4px 0 12px;">เลือกออกอาวุธเพื่อแข่งกับระบบ</p>
+              <div style="display:flex;gap:8px;margin-bottom:12px;">
+                <button class="btn btn-tonal m3-ripple" onclick="playRPS('ค้อน')">ค้อน</button>
+                <button class="btn btn-tonal m3-ripple" onclick="playRPS('กรรไกร')">กรรไกร</button>
+                <button class="btn btn-tonal m3-ripple" onclick="playRPS('กระดาษ')">กระดาษ</button>
               </div>
-              <p id="rpsResult" style="font-size:14px;font-weight:600;">ผลการแข่งขัน: รอเลือก...</p>
+              <p id="rpsResult" style="font-size:14px;font-weight:500;">ผลการแข่งขัน: รอเลือก...</p>
             </div>
 
             <div class="card">
-              <h4>เกมทายตัวเลข (1 - 100)</h4>
-              <p style="font-size:13px;color:var(--text-muted);margin:4px 0 10px;">ทายเลขปริศนาให้ถูกต้องในจำนวนครั้งน้อยที่สุด</p>
+              <h4 style="font-weight:500;">เกมทายตัวเลข (1 - 100)</h4>
+              <p style="font-size:13px;color:var(--md-sys-color-on-surface-variant);margin:4px 0 10px;">ทายเลขปริศนาให้ถูกต้องในจำนวนครั้งน้อยที่สุด</p>
               <input type="number" id="guessInput" placeholder="กรอกเลข 1 - 100">
               <div style="display:flex;gap:8px;margin-bottom:10px;">
-                <button class="btn" onclick="checkGuess()">ทายตัวเลข</button>
-                <button class="btn btn-tonal" onclick="resetGuess()">เริ่มใหม่</button>
+                <button class="btn m3-ripple" onclick="checkGuess()">ทายตัวเลข</button>
+                <button class="btn btn-outlined m3-ripple" onclick="resetGuess()">เริ่มใหม่</button>
               </div>
-              <p id="guessResult" style="font-size:14px;font-weight:600;">คำใบ้: ลองทายดูได้เลย</p>
+              <p id="guessResult" style="font-size:14px;font-weight:500;">คำใบ้: ลองทายดูได้เลย</p>
             </div>
 
             <div class="card">
-              <h4>ทดสอบความไว (Reaction Test)</h4>
-              <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">กดเริ่ม แล้วคลิกทันทีเมื่อกล่องเปลี่ยนเป็นสีเขียว</p>
-              <div id="reactBox" class="reaction-box" onclick="handleReactClick()">กดที่นี่เพื่อเริ่มทดสอบ</div>
+              <h4 style="font-weight:500;">ทดสอบความไว (Reaction Test)</h4>
+              <p style="font-size:13px;color:var(--md-sys-color-on-surface-variant);margin-top:4px;">กดเริ่ม แล้วคลิกทันทีเมื่อกล่องเปลี่ยนเป็นสีเขียว</p>
+              <div id="reactBox" class="reaction-box m3-ripple" onclick="handleReactClick()">กดที่นี่เพื่อเริ่มทดสอบ</div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h4 style="font-weight:500;">เปิดไพ่จับคู่ตัวอักษร</h4>
+                <button class="btn btn-tonal btn-sm m3-ripple" onclick="initMemoryGame()">รีเซ็ต</button>
+              </div>
+              <p style="font-size:12px;color:var(--md-sys-color-on-surface-variant);margin-top:4px;">จับคู่ตัวอักษร A - F ให้ครบทุกคู่</p>
+              <div class="mem-grid" id="memGrid"></div>
             </div>
           </div>`;
+        initMemoryGame();
       }
     }
-        function loginUser() {
+
+    function openThread(id) {
+      currentThreadId = id;
+      history.replaceState(null, '', '#thread=' + id);
+      renderApp();
+    }
+
+    function exitThreadView() {
+      currentThreadId = null;
+      history.replaceState(null, '', window.location.pathname);
+      if (!isLoggedIn()) switchTab('account');
+      else renderApp();
+    }
+
+    function loginUser() {
       const name = document.getElementById('loginUsername').value.trim();
       if (!name) return showToast('กรุณากรอกชื่อผู้ใช้');
       currentUser = name;
@@ -603,15 +1226,42 @@
       const content = document.getElementById('newContent').value.trim();
       if (!title) return showToast('กรุณากรอกหัวข้อ');
       const author = isAdmin ? 'Admin' : currentUser;
-      threads.unshift({ id: Date.now(), category, title, author, content, replies: [] });
-      localStorage.setItem('threads', JSON.stringify(threads));
+      threads.unshift({
+        id: Date.now(),
+        category,
+        title,
+        author,
+        content,
+        likes: 0,
+        pinned: false,
+        createdAt: getNowString(),
+        replies: []
+      });
+      saveThreads();
       renderApp();
       showToast('ตั้งกระทู้สำเร็จ');
     }
 
+    function togglePin(id) {
+      const t = threads.find(x => x.id === id);
+      if (!t) return;
+      t.pinned = !t.pinned;
+      saveThreads();
+      renderApp();
+      showToast(t.pinned ? 'ปักหมุดกระทู้แล้ว' : 'ยกเลิกปักหมุดแล้ว');
+    }
+
+    function likeThread(id) {
+      const t = threads.find(x => x.id === id);
+      if (!t) return;
+      t.likes = (t.likes || 0) + 1;
+      saveThreads();
+      renderApp();
+    }
+
     function deleteThread(id) {
       threads = threads.filter(t => t.id !== id);
-      localStorage.setItem('threads', JSON.stringify(threads));
+      saveThreads();
       renderApp();
       showToast('ลบกระทู้แล้ว');
     }
@@ -620,19 +1270,20 @@
       const text = document.getElementById('replyInput').value.trim();
       if (!text) return;
       const t = threads.find(x => x.id === id);
-      const prefix = isAdmin ? '**[Admin]** ' : `**${currentUser}:** `;
+      const prefix = isAdmin ? `**[Admin]** *(${getNowString()})*:\n` : `**${currentUser}** *(${getNowString()})*:\n`;
       t.replies.push(prefix + text);
-      localStorage.setItem('threads', JSON.stringify(threads));
+      saveThreads();
       renderApp();
     }
 
     function deleteReply(id, idx) {
       const t = threads.find(x => x.id === id);
       t.replies.splice(idx, 1);
-      localStorage.setItem('threads', JSON.stringify(threads));
+      saveThreads();
       renderApp();
     }
 
+    // --- มินิเกม ---
     function playRPS(userPick) {
       const choices = ['ค้อน', 'กรรไกร', 'กระดาษ'];
       const botPick = choices[Math.floor(Math.random() * 3)];
@@ -686,6 +1337,50 @@
       }
     }
 
+    let memCards = [], memFlipped = [], memMatched = 0, memLock = false;
+    function initMemoryGame() {
+      const grid = document.getElementById('memGrid');
+      if (!grid) return;
+      const symbols = ['A','A','B','B','C','C','D','D','E','E','F','F'];
+      memCards = symbols.sort(() => Math.random() - 0.5);
+      memFlipped = [];
+      memMatched = 0;
+      memLock = false;
+      grid.innerHTML = memCards.map((_, i) => `<div class="mem-card m3-ripple" id="mc-${i}" onclick="flipMemCard(${i})">?</div>`).join('');
+    }
+
+    function flipMemCard(idx) {
+      if (memLock || memFlipped.includes(idx)) return;
+      const el = document.getElementById('mc-' + idx);
+      if (el.dataset.done === '1') return;
+      el.textContent = memCards[idx];
+      el.classList.add('flipped');
+      memFlipped.push(idx);
+
+      if (memFlipped.length === 2) {
+        memLock = true;
+        const [a, b] = memFlipped;
+        if (memCards[a] === memCards[b]) {
+          document.getElementById('mc-' + a).dataset.done = '1';
+          document.getElementById('mc-' + b).dataset.done = '1';
+          memMatched += 2;
+          memFlipped = [];
+          memLock = false;
+          if (memMatched === memCards.length) showToast('ยินดีด้วย! จับคู่ครบทั้งหมดแล้ว');
+        } else {
+          setTimeout(() => {
+            [a, b].forEach(i => {
+              const card = document.getElementById('mc-' + i);
+              card.textContent = '?';
+              card.classList.remove('flipped');
+            });
+            memFlipped = [];
+            memLock = false;
+          }, 700);
+        }
+      }
+    }
+
     function pressCalc(k) {
       const disp = document.getElementById('calcDisplay');
       if (!disp) return;
@@ -705,8 +1400,10 @@
     });
 
     if (localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark');
+    checkUrlHash();
     updateStatusUI();
-    switchTab(currentTab);
+    if (currentThreadId) renderApp();
+    else switchTab(currentTab);
   </script>
 </body>
 </html>
